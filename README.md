@@ -2,6 +2,8 @@
 
 <!-- mcp-name: io.github.nuncaeslupus/comparador-luz-gas -->
 
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/nuncaeslupus/comparador-luz-gas/badge)](https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/comparador-luz-gas)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/nuncaeslupus/comparador-luz-gas)
 [![PyPI](https://img.shields.io/pypi/v/comparador-luz-gas)](https://pypi.org/project/comparador-luz-gas/)
 [![CI](https://github.com/nuncaeslupus/comparador-luz-gas/actions/workflows/ci.yml/badge.svg)](https://github.com/nuncaeslupus/comparador-luz-gas/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/nuncaeslupus/comparador-luz-gas/blob/main/LICENSE)
@@ -22,6 +24,17 @@ su API pública pide 83 parámetros por consulta. Este proyecto la reduce a tres
 (código postal, consumo, potencia) o al QR de la factura, y devuelve las ofertas en JSON
 ordenadas por precio, con un análisis a varios años y el aviso de qué comercializadoras
 grandes no están en el comparador.
+
+## Por qué esto y no otra cosa
+
+| Alternativa | Qué ofrece | Cuándo es mejor que esto |
+|---|---|---|
+| [Comparador web de la CNMC](https://comparador.cnmc.gob.es/) | La misma fuente oficial, con formulario | Si comparas una sola vez a mano; aquí no hay interfaz gráfica |
+| Comparadores comerciales (Selectra, Kelisto, Rastreator...) | Interfaz amable y, según el caso, contratación | Si quieres contratar en el mismo sitio o ver ofertas que la CNMC no publica; su catálogo y su relación con las comercializadoras son distintos, y no se ha contrastado aquí |
+| Raspar la web o la API de la CNMC a mano | Control total | Si necesitas algo que este proyecto no expone; a cambio asumes los 83 parámetros y los cambios de formato |
+| **comparador-luz-gas** | Tres datos o el QR de la factura, JSON ordenado, análisis a varios años y aviso de comercializadoras ausentes | Si quieres automatizarlo o usarlo desde un agente de IA (CLI, Python o MCP) |
+
+Solo cubre lo que la CNMC publica (ver [Limitaciones](#limitaciones)).
 
 ## Inicio rápido
 

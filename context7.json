@@ -1,0 +1,7 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "comparador-luz-gas",
+  "description": "Comparador oficial de tarifas de luz y gas de la CNMC como librería Python, CLI y servidor MCP; devuelve las ofertas en JSON.",
+  "folders": ["docs"],
+  "excludeFolders": ["tests", "tools", "claude-arsenal", "arsenal", ".claude"]
+}

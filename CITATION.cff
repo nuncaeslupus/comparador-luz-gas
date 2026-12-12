@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Si usas este software, cítalo con estos metadatos."
+type: software
+title: comparador-luz-gas
+abstract: Consulta el comparador de ofertas de luz y gas de la CNMC y devuelve JSON; librería, CLI y servidor MCP.
+authors:
+  - alias: nuncaeslupus
+repository-code: "https://github.com/nuncaeslupus/comparador-luz-gas"
+url: "https://pypi.org/project/comparador-luz-gas/"
+license: MIT
+version: 0.2.6
+date-released: 2026-11-26
