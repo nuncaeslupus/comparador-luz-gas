@@ -9,6 +9,10 @@ publicación de las releases de GitHub.
 - Workflow de OpenSSF Scorecard, procedencia de compilación (attestation) de las
   distribuciones, acciones fijadas a SHA, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`,
   `SECURITY.md`, `CITATION.cff` y `context7.json`.
+- Reglas de seguridad de ruff (`S`) y test de fuzzing de `desde_qr`.
+
+### Corregido
+- `desde_qr` lanza `SinQR` (no `ValueError`) ante una URL mal formada como `http://[`.
 
 ## [0.2.6] - 2026-11-26
 

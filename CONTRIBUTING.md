@@ -21,6 +21,13 @@ make sync && make lint && make test
 
 Python 3.12 o superior. `make test-live` consulta la API real de la CNMC.
 
+## Desarrollo seguro
+
+- `ruff` ejecuta las reglas de seguridad de bandit (`S`); un `# noqa: S###` lleva siempre el motivo concreto de esa línea.
+- `tests/test_fuzz_qr.py` (hypothesis, ~200 casos) lanza texto arbitrario a `desde_qr`, que solo puede devolver una `Factura` o lanzar `SinQR`.
+- CI ejecuta OpenSSF Scorecard (`.github/workflows/scorecard.yml`) y acciones fijadas a SHA.
+- Las vulnerabilidades se informan en privado, como describe [SECURITY.md](SECURITY.md).
+
 ## Licencia
 
 Al contribuir aceptas que tu aportación se licencie bajo MIT, como el resto del proyecto.
