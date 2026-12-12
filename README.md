@@ -2,7 +2,7 @@
 
 <!-- mcp-name: io.github.nuncaeslupus/comparador-luz-gas -->
 
-[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/nuncaeslupus/comparador-luz-gas/badge)](https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/comparador-luz-gas)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/nuncaeslupus/comparador-luz-gas/badge)](https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/comparador-luz-gas)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18052/badge)](https://www.bestpractices.dev/projects/18052)
 [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/nuncaeslupus/comparador-luz-gas)
 [![Context7](https://img.shields.io/badge/Context7-docs-0a7cff)](https://context7.com/nuncaeslupus/comparador-luz-gas)
