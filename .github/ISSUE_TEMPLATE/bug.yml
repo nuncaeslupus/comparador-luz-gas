@@ -1,0 +1,23 @@
+name: Error
+description: Algo falla o devuelve un resultado incorrecto
+labels: [bug]
+body:
+  - type: textarea
+    id: que
+    attributes:
+      label: Qué ocurre
+      description: Qué esperabas y qué obtuviste. Si falla el QR de una factura, no pegues datos personales (CUPS, dirección).
+    validations: {required: true}
+  - type: textarea
+    id: reproducir
+    attributes:
+      label: Cómo reproducirlo
+      description: El comando o la llamada (CLI, Python o herramienta MCP) con sus argumentos.
+      render: shell
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes:
+      label: Versión
+      description: Salida de `pip show comparador-luz-gas` o la versión de PyPI, y tu versión de Python.
+    validations: {required: true}
