@@ -3,6 +3,7 @@
 <!-- mcp-name: io.github.nuncaeslupus/comparador-luz-gas -->
 
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/nuncaeslupus/comparador-luz-gas/badge)](https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/comparador-luz-gas)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18052/badge)](https://www.bestpractices.dev/projects/18052)
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/nuncaeslupus/comparador-luz-gas)
 [![Context7](https://img.shields.io/badge/Context7-docs-0a7cff)](https://context7.com/nuncaeslupus/comparador-luz-gas)
 [![PyPI](https://img.shields.io/pypi/v/comparador-luz-gas)](https://pypi.org/project/comparador-luz-gas/)
