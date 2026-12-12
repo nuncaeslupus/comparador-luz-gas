@@ -308,10 +308,10 @@ def _params(c: Consulta) -> dict[str, str]:
 def _fetch(c: Consulta, timeout: float) -> dict[str, Any]:
     ruta, _, _ = _ENDPOINT[c.suministro]
     url = f"{BASE}/{ruta}?" + urllib.parse.urlencode(_params(c))
-    req = urllib.request.Request(
+    req = urllib.request.Request(  # noqa: S310  # BASE es una constante https://
         url, headers={"Accept": "application/json", "User-Agent": "comparador-luz-gas/0.1"}
     )
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    with urllib.request.urlopen(req, timeout=timeout) as r:  # noqa: S310  # misma URL https:// de arriba
         data: dict[str, Any] = json.load(r)
     return data
 

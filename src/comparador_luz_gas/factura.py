@@ -146,7 +146,10 @@ def desde_qr(texto: str) -> Factura:
     imagen.
     """
     texto = texto.strip()
-    p = parse_qs(urlparse(texto).query, keep_blank_values=True)
+    try:
+        p = parse_qs(urlparse(texto).query, keep_blank_values=True)
+    except ValueError as e:  # p. ej. "http://[": urlparse rechaza el host
+        raise SinQR(f"El texto no es un QR del comparador de la CNMC: {texto[:80]!r}") from e
     # Solo se han visto facturas de Iberdrola, así que no damos por hecho el
     # host: basta con que lleve los campos que define la resolución.
     if HOST_QR not in texto and not ("cp" in p and ("caP1" in p or "pP1" in p)):
@@ -234,8 +237,8 @@ def _paginas(ruta: Path, resolucion: int) -> Iterator[Callable[[int], Path | Non
         def pagina(n: int) -> Path | None:
             destino = tmp / f"pg-{n}.png"
             if not destino.exists():
-                subprocess.run(
-                    [
+                subprocess.run(  # noqa: S603  # args en lista, sin shell; ruta es un fichero local
+                    [  # noqa: S607  # pdftoppm (poppler-utils), comprobado con shutil.which
                         "pdftoppm",
                         "-f",
                         str(n),
