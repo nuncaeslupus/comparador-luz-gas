@@ -1,0 +1,20 @@
+# comparador-luz-gas
+
+> The official Spanish electricity and gas tariff comparator of the CNMC
+> (comparador.cnmc.gob.es) as a Python library, a CLI and an MCP server. Its
+> public API needs 83 parameters per query; this reduces them to three (postcode,
+> consumption, contracted power) or to the QR code printed on a bill, and returns
+> the offers as JSON sorted by price, with a multi-year cost analysis.
+
+The README and the tool output are in Spanish; the code and this file are not.
+
+## Start here
+
+- [README](https://github.com/nuncaeslupus/comparador-luz-gas/blob/main/README.md): what it does, quick start, MCP server, CLI, how it works, limitations.
+- [Scanned-QR format](https://github.com/nuncaeslupus/comparador-luz-gas/blob/main/docs/qr-escaneado.md): the bill QR fields it reads.
+- [Changelog](https://github.com/nuncaeslupus/comparador-luz-gas/blob/main/CHANGELOG.md)
+
+## Install
+
+- `uvx comparador-luz-gas --cp 28013 --consumo 2600 --texto --top 5` (CLI), `uvx comparador-luz-gas mcp` (MCP server, stdio), or `pip install comparador-luz-gas`.
+- Reading the QR from a PDF or image: `pip install "comparador-luz-gas[facturas]"` plus `libzbar0` and `poppler-utils`.
