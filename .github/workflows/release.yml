@@ -131,6 +131,7 @@ jobs:
           VER: ${{ needs.guard.outputs.version }}
         run: gh release create "v$VER" --target "$GITHUB_SHA" --title "v$VER" --generate-notes --latest dist/*
       - name: Re-record the README demo GIF
+        if: github.event_name != 'pull_request'
         # A release made with GITHUB_TOKEN fires no `release` event, so start demo.yml directly.
         env:
           GH_TOKEN: ${{ github.token }}
