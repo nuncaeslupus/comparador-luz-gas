@@ -117,6 +117,7 @@ jobs:
     needs: [guard, publish-pypi]
     runs-on: ubuntu-latest
     permissions:
+      actions: write # start demo.yml after the release
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -129,3 +130,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VER: ${{ needs.guard.outputs.version }}
         run: gh release create "v$VER" --target "$GITHUB_SHA" --title "v$VER" --generate-notes --latest dist/*
+      - name: Re-record the README demo GIF
+        # A release made with GITHUB_TOKEN fires no `release` event, so start demo.yml directly.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run demo.yml --repo "$GITHUB_REPOSITORY" --ref main
