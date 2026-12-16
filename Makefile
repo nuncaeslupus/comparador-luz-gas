@@ -1,4 +1,4 @@
-.PHONY: sync lint format test test-live test-facturas clean update-skills hero
+.PHONY: sync lint format test test-live test-facturas clean update-skills hero demo
 
 sync:
 	uv sync
@@ -24,6 +24,10 @@ test-facturas:
 
 hero:  # redibuja la cabecera del README, docs/hero.svg y docs/hero.png (necesita Chromium)
 	uv run --with pillow python tools/hero.py
+
+demo:  # graba el GIF del README, demo/demo.gif (necesita vhs, ttyd, ffmpeg; sin red)
+	uv sync --quiet
+	PATH="$(CURDIR)/.venv/bin:$$PATH" vhs demo/demo.tape
 
 clean:
 	rm -rf dist build .pytest_cache .mypy_cache .ruff_cache
