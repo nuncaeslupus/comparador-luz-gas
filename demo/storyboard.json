@@ -1,0 +1,119 @@
+{
+ "size": [
+  1280,
+  720
+ ],
+ "fps": 15,
+ "theme": {
+  "bg": "#0b120e",
+  "panel": "#14201a",
+  "ink": "#f2f5ea",
+  "dim": "#9db0a4",
+  "accent": "#ffd60a",
+  "accent2": "#3ddc84",
+  "userBubble": "#1f7a4d",
+  "k": "#ffd60a",
+  "s": "#8fe9b0",
+  "n": "#ffb86c"
+ },
+ "scenes": [
+  {
+   "type": "title",
+   "dur": 3.2,
+   "text": "¿Pagas demasiado de luz?",
+   "sub": "Pídele a tu agente que use <span class=\"hl\">comparador-luz-gas</span>."
+  },
+  {
+   "type": "chat",
+   "dur": 8,
+   "agentName": "Tu agente + comparador-luz-gas",
+   "user": "Compara las tarifas de luz para mi casa en Madrid (28001). Gasto unos 2.500 kWh al año.",
+   "agent": "Consultado el comparador oficial de la CNMC: 12 ofertas. Estas son las más baratas.",
+   "result": "build/top5.html",
+   "resultW": 640,
+   "resultH": 330
+  },
+  {
+   "type": "bars",
+   "dur": 8,
+   "title": "Cada euro cuenta, ordenado de más barata a más cara",
+   "unit": "€",
+   "min": 500,
+   "axisNote": "primer año; el eje empieza en 500 €",
+   "every": 0.5,
+  "barH": 62,
+  "gap": 16,
+   "items": [
+    {
+     "label": "Plan Estrella Dúo",
+     "value": 574.94
+    },
+    {
+     "label": "Energía Nufri, con horarios",
+     "value": 599.71
+    },
+    {
+     "label": "niba Tres",
+     "value": 610.97
+    },
+    {
+     "label": "Energía Nufri, sin horarios",
+     "value": 613.06
+    },
+    {
+     "label": "PVPC (tarifa regulada)",
+     "value": 623.53,
+     "ref": true
+    }
+   ],
+   "big": {
+    "label": "Ahorro al año frente al PVPC",
+    "to": 48.59,
+    "unit": "€",
+    "sub": "y es solo el primer año"
+   }
+  },
+  {
+   "type": "split",
+   "dur": 8,
+   "title": "Tres datos, no 83 parámetros",
+   "file": "consulta.json",
+   "code": "build/consulta.json",
+   "fontSize": 19,
+   "codeW": 470,
+   "result": "build/analisis.html",
+   "resultW": 660,
+   "resultH": 330,
+   "caption": "Mira también a <b>3 años</b>, no solo al primero."
+  },
+  {
+   "type": "screens",
+   "dur": 9,
+   "title": "Y lo que un comparador suele callar",
+   "w": 720,
+   "h": 400,
+   "items": [
+    {
+     "result": "build/potencia.html",
+     "caption": "Tu potencia y tus horas de consumo"
+    },
+    {
+     "result": "build/condiciones.html",
+     "caption": "Permanencia y ofertas solo para nuevos clientes"
+    },
+    {
+     "result": "build/cobertura.html",
+     "caption": "Qué comercializadoras no están en la CNMC"
+    }
+   ]
+  },
+  {
+   "type": "outro",
+   "dur": 5,
+   "text": "Menos factura, <span class=\"hl\">más claridad</span>.",
+   "sub": "CLI, Python y servidor MCP. Datos oficiales de la CNMC.",
+   "cmd": "uvx comparador-luz-gas --cp 28001 --consumo 2500 --texto",
+   "url": "github.com/nuncaeslupus/comparador-luz-gas"
+  }
+ ]
+}

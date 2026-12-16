@@ -25,9 +25,10 @@ test-facturas:
 hero:  # redibuja la cabecera del README, docs/hero.svg y docs/hero.png (necesita Chromium)
 	uv run --with pillow python tools/hero.py
 
-demo:  # graba el GIF del README, demo/demo.gif (necesita vhs, ttyd, ffmpeg; sin red)
+demo:  # renderiza el vídeo del README, demo/demo.gif + demo/demo.mp4 (necesita node, playwright, ffmpeg; sin red)
 	uv sync --quiet
-	PATH="$(CURDIR)/.venv/bin:$$PATH" vhs demo/demo.tape
+	.venv/bin/python demo/prep.py
+	node demo/promo.cjs demo/storyboard.json --out demo/demo --gif-width 800
 
 clean:
 	rm -rf dist build .pytest_cache .mypy_cache .ruff_cache
