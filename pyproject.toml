@@ -66,7 +66,6 @@ select = ["E", "W", "F", "I", "UP", "RUF", "B", "SIM", "PTH", "S"]
 [tool.ruff.lint.per-file-ignores]
 "tools/**" = ["S603", "S607"]  # script de desarrollo que llama a fc-match y Chromium locales
 "tests/**" = ["S101", "S603", "S607", "S108", "S311"]
-"demo/prep.py" = ["E501", "S101", "S603"]  # script del vídeo: HTML en línea, guardia con assert
 
 [tool.mypy]
 python_version = "3.12"
