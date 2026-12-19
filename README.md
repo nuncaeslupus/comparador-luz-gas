@@ -29,17 +29,6 @@ su API pública pide 83 parámetros por consulta. Este proyecto la reduce a tres
 ordenadas por precio, con un análisis a varios años y el aviso de qué comercializadoras
 grandes no están en el comparador.
 
-## Por qué esto y no otra cosa
-
-| Alternativa | Qué ofrece | Cuándo es mejor que esto |
-|---|---|---|
-| [Comparador web de la CNMC](https://comparador.cnmc.gob.es/) | La misma fuente oficial, con formulario | Si comparas una sola vez a mano; aquí no hay interfaz gráfica |
-| Comparadores comerciales (Selectra, Kelisto, Rastreator...) | Interfaz amable y, según el caso, contratación | Si quieres contratar en el mismo sitio o ver ofertas que la CNMC no publica; su catálogo y su relación con las comercializadoras son distintos, y no se ha contrastado aquí |
-| Raspar la web o la API de la CNMC a mano | Control total | Si necesitas algo que este proyecto no expone; a cambio asumes los 83 parámetros y los cambios de formato |
-| **comparador-luz-gas** | Tres datos o el QR de la factura, JSON ordenado, análisis a varios años y aviso de comercializadoras ausentes | Si quieres automatizarlo o usarlo desde un agente de IA (CLI, Python o MCP) |
-
-Solo cubre lo que la CNMC publica (ver [Limitaciones](#limitaciones)).
-
 ## Inicio rápido
 
 ```bash
@@ -157,6 +146,17 @@ stderr.
   faltan (`cobertura.grandes_ausentes`).
 - **Anualizar.** `anualizar(facturas)` extrapola el consumo de varias facturas recientes
   en vez de usar los 12 meses rodantes del QR.
+
+## Por qué esto y no otra cosa
+
+| Alternativa | Qué ofrece | Cuándo es mejor que esto |
+|---|---|---|
+| [Comparador web de la CNMC](https://comparador.cnmc.gob.es/) | La misma fuente oficial, con formulario | Si comparas una sola vez a mano; aquí no hay interfaz gráfica |
+| Comparadores comerciales (Selectra, Kelisto, Rastreator...) | Interfaz amable y, según el caso, contratación | Si quieres contratar en el mismo sitio o ver ofertas que la CNMC no publica; su catálogo y su relación con las comercializadoras son distintos, y no se ha contrastado aquí |
+| Raspar la web o la API de la CNMC a mano | Control total | Si necesitas algo que este proyecto no expone; a cambio asumes los 83 parámetros y los cambios de formato |
+| **comparador-luz-gas** | Tres datos o el QR de la factura, JSON ordenado, análisis a varios años y aviso de comercializadoras ausentes | Si quieres automatizarlo o usarlo desde un agente de IA (CLI, Python o MCP) |
+
+Solo cubre lo que la CNMC publica (ver [Limitaciones](#limitaciones)).
 
 ## CLI
 
