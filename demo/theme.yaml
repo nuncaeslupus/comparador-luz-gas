@@ -1,0 +1,19 @@
+# Imported by `reelspec brand import` from tokens.css; check it with a board.
+name: comparador-luz-gas
+extends: default
+palette:
+  bg: '#0f1d27'
+  ink: '#eef2f5'
+  accent: '#f2b632'
+  panel: '#16293a'
+  dim: '#8ea3b4'
+brand:
+  lock:
+  - palette
+  - fonts
+  allow:
+  - bg
+  - transition
+  - pace
+  - layout
+  - motion
