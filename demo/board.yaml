@@ -3,6 +3,7 @@ title: comparador-luz-gas en 28 segundos
 description: >-
   El comparador oficial de la CNMC como librería, CLI y servidor MCP: de 83 parámetros a 3,
   una orden del CLI que devuelve las ofertas ordenadas por precio y un agente que pregunta por MCP.
+theme: theme.yaml
 preset: readme-gif
 defaults: { transition: fade }
 scenes:
@@ -36,27 +37,27 @@ scenes:
     canvas:
       elements:
         - { id: term, type: frame-terminal, skin: terminal-dark, title: terminal, at: [16, 40, 340, 370] }
-        - { id: c1, type: text, font: code, size: 16, color: "#e5e7eb", text: "$ comparador-luz-gas \\", at: [36, 110, 310, 22] }
-        - { id: c2, type: text, font: code, size: 16, color: "#c4b5fd", text: "    --cp 28013 \\", at: [36, 136, 310, 22] }
-        - { id: c3, type: text, font: code, size: 16, color: "#c4b5fd", text: "    --consumo 2600 \\", at: [36, 162, 310, 22] }
-        - { id: c4, type: text, font: code, size: 16, color: "#c4b5fd", text: "    --texto --top 5", at: [36, 188, 310, 22] }
-        - { id: c5, type: text, font: code, size: 15, color: "#9ca3af", text: "70 ofertas de 28", at: [36, 250, 310, 20] }
-        - { id: c6, type: text, font: code, size: 15, color: "#9ca3af", text: "comercializadoras", at: [36, 272, 310, 20] }
+        - { id: c1, type: text, font: code, size: 16, color: ink, text: "$ comparador-luz-gas \\", at: [36, 110, 310, 22] }
+        - { id: c2, type: text, font: code, size: 16, color: accent, text: "    --cp 28013 \\", at: [36, 136, 310, 22] }
+        - { id: c3, type: text, font: code, size: 16, color: accent, text: "    --consumo 2600 \\", at: [36, 162, 310, 22] }
+        - { id: c4, type: text, font: code, size: 16, color: accent, text: "    --texto --top 5", at: [36, 188, 310, 22] }
+        - { id: c5, type: text, font: code, size: 15, color: dim, text: "70 ofertas de 28", at: [36, 250, 310, 20] }
+        - { id: c6, type: text, font: code, size: 15, color: dim, text: "comercializadoras", at: [36, 272, 310, 20] }
         - { id: head, type: text, font: heading, size: 22, weight: 700, align: center, text: "Ofertas por precio (1er año)", at: [372, 60, 412, 30] }
         - { id: l0, type: text, font: ui, size: 16, align: right, text: "PVPC", at: [372, 123, 140, 22] }
-        - { id: b0, type: shape, fill: "#22c55e", radius: 4, at: [522, 118, 2, 32] }
+        - { id: b0, type: shape, fill: accent, radius: 4, at: [522, 118, 2, 32] }
         - { id: v0, type: text, font: code, size: 15, align: right, text: "653 €", at: [704, 124, 80, 22] }
         - { id: l1, type: text, font: ui, size: 16, align: right, text: "Nufri horarios", at: [372, 179, 140, 22] }
-        - { id: b1, type: shape, fill: "#818cf8", radius: 4, at: [522, 174, 2, 32] }
+        - { id: b1, type: shape, fill: "#5aa9e6", radius: 4, at: [522, 174, 2, 32] }
         - { id: v1, type: text, font: code, size: 15, align: right, text: "655 €", at: [704, 180, 80, 22] }
         - { id: l2, type: text, font: ui, size: 16, align: right, text: "niba Zen", at: [372, 235, 140, 22] }
-        - { id: b2, type: shape, fill: "#818cf8", radius: 4, at: [522, 230, 2, 32] }
+        - { id: b2, type: shape, fill: "#5aa9e6", radius: 4, at: [522, 230, 2, 32] }
         - { id: v2, type: text, font: code, size: 15, align: right, text: "658 €", at: [704, 236, 80, 22] }
         - { id: l3, type: text, font: ui, size: 16, align: right, text: "Nufri universal", at: [372, 291, 140, 22] }
-        - { id: b3, type: shape, fill: "#818cf8", radius: 4, at: [522, 286, 2, 32] }
+        - { id: b3, type: shape, fill: "#5aa9e6", radius: 4, at: [522, 286, 2, 32] }
         - { id: v3, type: text, font: code, size: 15, align: right, text: "662 €", at: [704, 292, 80, 22] }
         - { id: l4, type: text, font: ui, size: 16, align: right, text: "Plan Estrella Dúo", at: [372, 347, 140, 22] }
-        - { id: b4, type: shape, fill: "#818cf8", radius: 4, at: [522, 342, 2, 32] }
+        - { id: b4, type: shape, fill: "#5aa9e6", radius: 4, at: [522, 342, 2, 32] }
         - { id: v4, type: text, font: code, size: 15, align: right, text: "663 €", at: [704, 348, 80, 22] }
       timeline:
         - { at: 0, target: term, action: fade-in, dur: 0.4 }
