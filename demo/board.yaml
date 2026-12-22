@@ -17,7 +17,7 @@ scenes:
       elements:
         - { id: logo, type: image, src: logo.svg, at: [360, 185, 80, 80] }
         - { id: name, type: html, src: { html: '<div style="font:800 60px/80px Inter,sans-serif;letter-spacing:-1.2px;color:#eef2f5;white-space:nowrap">comparador-<span style="color:#f2b632">luz-gas</span></div>' }, at: [151, 185, 608, 80] }
-        - { id: big, type: text, text: "Encuentra la tarifa de luz\nmás barata para tu consumo", font: heading, size: 34, weight: 700, align: center, at: [30, 236, 740, 96] }
+        - { id: big, type: text, text: "Tu tarifa de luz más barata,\nsolo con datos de la CNMC", font: heading, size: 34, weight: 700, align: center, at: [30, 236, 740, 96] }
       timeline:
         - { at: 0.1, target: logo, action: pop-in, dur: 0.5 }
         - { at: 0.9, target: logo, action: animate, to: { at: [53, 185] }, dur: 0.5, ease: in-out }
