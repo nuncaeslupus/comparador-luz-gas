@@ -5,49 +5,68 @@ description: >-
   De 83 parámetros a 3, una orden del CLI devuelve las ofertas oficiales de la CNMC ordenadas por
   precio, y un agente responde qué tarifa conviene a tres años.
 theme: theme.yaml
-preset: readme-gif
+preset: readme-mp4 # up to 60 s; readme-gif stops at 30
 defaults: { transition: fade }
 scenes:
-  # Why: what it is for.
+  # The name in the centre, then up to make room for what it does.
   - id: why
+    dur: 6
+    pace: hold
+    canvas:
+      size: [800, 450]
+      elements:
+        - { id: logo, type: image, src: logo.svg, at: [360, 185, 80, 80] }
+        - { id: name, type: html, src: { html: '<div style="font:800 60px/80px Inter,sans-serif;letter-spacing:-1.2px;color:#eef2f5;white-space:nowrap">comparador-<span style="color:#f2b632">luz-gas</span></div>' }, at: [151, 185, 608, 80] }
+        - { id: big, type: text, text: "Encuentra la tarifa de luz\nmás barata para tu consumo", font: heading, size: 34, weight: 700, align: center, at: [30, 236, 740, 96] }
+      timeline:
+        - { at: 0.1, target: logo, action: pop-in, dur: 0.5 }
+        - { at: 0.9, target: logo, action: animate, to: { at: [53, 185] }, dur: 0.5, ease: in-out }
+        - { at: 1.2, target: name, action: wipe-in, from: left, dur: 0.5, ease: in-out }
+        - { at: 2.1, target: logo, action: animate, to: { at: [53, 104] }, dur: 0.5, ease: in-out }
+        - { at: 2.1, target: name, action: animate, to: { at: [151, 104] }, dur: 0.5, ease: in-out }
+        - { at: 2.6, target: big, action: slide-in, from: bottom, by: 30, dur: 0.5 }
+
+  # Lo que pide la API de la CNMC.
+  - id: problema
+    dur: 5
+    pace: hold
+    canvas:
+      size: [800, 450]
+      elements:
+        - { id: head, type: html, src: { html: '<div style="width:800px;height:52px;display:flex;align-items:center;justify-content:center;gap:14px;font:800 34px Inter,sans-serif;color:#eef2f5;white-space:nowrap"><svg width="44" height="44" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="13" r="13" fill="#d93a3a" stroke="none"/><path d="M7 7l12 12M19 7L7 19"/></svg><span>Sin comparador-luz-gas, un lío</span></div>' }, at: [0, 34, 800, 52] }
+        - { id: wrong, type: shape, kind: rect, radius: 14, fill: "#3a1720", stroke: "#d93a3a", stroke-width: 3, at: [140, 116, 520, 270] }
+        - { id: n, type: text, font: heading, size: 120, weight: 800, align: center, color: "#ff6b6b", text: "83", at: [100, 136, 600, 140] }
+        - { id: nl, type: text, font: heading, size: 26, weight: 800, align: center, text: "parámetros que rellenar\npara consultar a la CNMC", at: [100, 288, 600, 72] }
+      timeline:
+        - { at: 0.1, target: head, action: fade-in, dur: 0.4 }
+        - { at: 0.5, target: wrong, action: fade-in, dur: 0.3 }
+        - { at: 0.9, target: n, action: pop-in, dur: 0.5 }
+        - { at: 1.5, target: nl, action: fade-in, dur: 0.4 }
+
+  # Lo que pide comparador-luz-gas.
+  - id: con
     dur: 4.6
     pace: hold
     canvas:
+      size: [800, 450]
       elements:
-        - { id: logo, type: image, src: logo.svg, at: [179, 62, 52, 52] }
-        - { id: name, type: text, text: comparador-luz-gas, font: heading, size: 36, weight: 800, at: [243, 62, 437, 52] }
-        - { id: big, type: text, text: "¿Qué tarifa de luz\nte sale más barata?", font: heading, size: 46, weight: 800, align: center, at: [30, 150, 740, 119] }
-        - { id: sub, type: text, text: "Las ofertas oficiales de la CNMC, ordenadas por precio.\nEn tu terminal o con tu agente de IA.", size: 23, weight: 500, align: center, color: dim, at: [50, 299, 700, 72] }
+        - { id: head, type: html, src: { html: '<div style="width:800px;height:52px;display:flex;align-items:center;justify-content:center;gap:14px;font:800 32px Inter,sans-serif;color:#eef2f5;white-space:nowrap"><svg width="44" height="44" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="13" r="13" fill="#2f9e62" stroke="none"/><path d="M6 13l5 5 9-10"/></svg><span>Con comparador-luz-gas, solo tres datos</span></div>' }, at: [0, 34, 800, 52] }
+        - { id: n, type: text, font: heading, size: 120, weight: 800, align: center, color: accent, text: "3", at: [100, 126, 600, 140] }
+        - { id: p1, type: button, kind: secondary, text: "código postal", at: [184, 330, 153, 48] }
+        - { id: p2, type: button, kind: secondary, text: "consumo", at: [361, 330, 117, 48] }
+        - { id: p3, type: button, kind: secondary, text: "potencia", at: [502, 330, 114, 48] }
       timeline:
-        - { at: 0.1, target: logo, action: pop-in, dur: 0.4 }
-        - { at: 0.3, target: name, action: fade-in, dur: 0.4 }
-        - { at: 0.7, target: big, action: slide-in, from: bottom, by: 40, dur: 0.5 }
-        - { at: 1.3, target: sub, action: fade-in, dur: 0.5 }
-  # 2. 83 parámetros se quedan en 3.
-  - dur: 5.3
-    canvas:
-      elements:
-        - { id: head, type: text, font: heading, size: 30, weight: 700, align: center, text: "La API de la CNMC pide", at: [0, 60, 800, 42] }
-        - { id: n, type: text, font: heading, size: 120, weight: 800, align: center, text: "83", at: [250, 110, 300, 140] }
-        - { id: nl, type: text, font: heading, size: 26, align: center, text: "parámetros", at: [250, 248, 300, 36] }
-        - { id: p1, type: button, kind: secondary, text: "código postal", at: [130, 300, 180, 48] }
-        - { id: p2, type: button, kind: secondary, text: "consumo", at: [330, 300, 140, 48] }
-        - { id: p3, type: button, kind: secondary, text: "potencia", at: [490, 300, 180, 48] }
-      timeline:
-        - { at: 0, target: head, action: fade-in, dur: 0.4 }
-        - { at: 0.3, target: n, action: pop-in, dur: 0.5 }
-        - { at: +0, target: nl, action: fade-in, dur: 0.5 }
-        - { at: 1.8, target: head, action: set, text: "comparador-luz-gas pide" }
-        - { at: +0, target: n, action: animate, to: { scale: 0.4, opacity: 0 }, dur: 0.5 }
-        - { at: 2.3, target: n, action: set, text: "3" }
-        - { at: +0, target: n, action: animate, to: { scale: 1, opacity: 1 }, dur: 0.5 }
-        - { at: 3.1, target: p1, action: pop-in, dur: 0.4 }
-        - { at: +0.2, target: p2, action: pop-in, dur: 0.4 }
-        - { at: +0.2, target: p3, action: pop-in, dur: 0.4 }
+        - { at: 0.1, target: head, action: fade-in, dur: 0.4 }
+        - { at: 0.7, target: n, action: pop-in, dur: 0.5 }
+        - { at: 1.4, target: p1, action: pop-in, dur: 0.4 }
+        - { at: 1.8, target: p2, action: pop-in, dur: 0.4 }
+        - { at: 2.2, target: p3, action: pop-in, dur: 0.4 }
+
   # 3. El CLI a la izquierda; las ofertas, ordenadas por precio, a la derecha.
   - dur: 7.8
     pace: hold
     canvas:
+      size: [800, 450]
       elements:
         - { id: term, type: frame-terminal, skin: terminal-dark, title: terminal, at: [16, 40, 340, 370] }
         - { id: c1, type: text, font: code, size: 16, color: ink, text: "$ comparador-luz-gas \\", at: [36, 110, 310, 22] }
@@ -101,9 +120,11 @@ scenes:
         - { at: +0.4, target: v4, action: fade-in, dur: 0.3 }
         - { at: 5.6, target: c5, action: fade-in, dur: 0.4 }
         - { at: +0, target: c6, action: fade-in, dur: 0.4 }
+
   # 4. Un agente pregunta por MCP.
   - dur: 7.4
     canvas:
+      size: [800, 450]
       elements:
         - { id: win, type: frame-window, skin: macos-dark, title: Agente, at: [100, 25, 600, 400] }
         - { id: q, type: bubble, in: win, from: user, text: "¿Qué tarifa me conviene?", at: [250, 50, 320, 48] }
@@ -116,9 +137,22 @@ scenes:
         - { at: 3.2, target: tc, action: set, status: done, result: "70 ofertas de 28 comercializadoras" }
         - { at: 3.6, target: a, action: fade-in, dur: 0.2 }
         - { at: 3.8, target: a, action: stream, cps: 40 }
-  - dur: 4.2
+
+  # How to get it.
+  - id: try
+    dur: 5
     pace: hold
-    outro:
-      text: comparador-luz-gas
-      cmd: pip install comparador-luz-gas
-      url: github.com/nuncaeslupus/comparador-luz-gas
+    canvas:
+      size: [800, 450]
+      elements:
+        - { id: logo, type: image, src: logo.svg, at: [53, 84, 80, 80] }
+        - { id: name, type: html, src: { html: '<div style="font:800 60px/80px Inter,sans-serif;letter-spacing:-1.2px;color:#eef2f5;white-space:nowrap">comparador-<span style="color:#f2b632">luz-gas</span></div>' }, at: [151, 84, 608, 80] }
+        - { id: pill, type: shape, kind: rect, radius: 27, fill: panel, at: [156, 206, 488, 54] }
+        - { id: cmd, type: text, font: code, size: 24, text: "pip install comparador-luz-gas", align: center, at: [156, 216, 488, 34] }
+        - { id: url, type: text, text: github.com/nuncaeslupus/comparador-luz-gas, size: 20, align: center, at: [50, 286, 700, 30] }
+      timeline:
+        - { at: 0.1, target: logo, action: fade-in, dur: 0.4 }
+        - { at: 0.1, target: name, action: fade-in, dur: 0.4 }
+        - { at: 0.9, target: pill, action: fade-in, dur: 0.4 }
+        - { at: 0.9, target: cmd, action: fade-in, dur: 0.4 }
+        - { at: 1.3, target: url, action: fade-in, dur: 0.4 }
