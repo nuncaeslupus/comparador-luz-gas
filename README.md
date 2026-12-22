@@ -18,7 +18,7 @@
   <img src="https://raw.githubusercontent.com/nuncaeslupus/comparador-luz-gas/main/docs/hero.png" width="100%" alt="comparador-luz-gas: los 83 parámetros del formulario de la CNMC se quedan en tres datos, código postal, consumo y potencia, o el QR de la factura, y salen las ofertas ordenadas de más barata a más cara, con el aviso de qué comercializadoras grandes faltan">
 </p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/nuncaeslupus/comparador-luz-gas/demo/demo.gif" alt="Vídeo: comparador-luz-gas reduce los 83 parámetros de la API de la CNMC a 3 (código postal, consumo y potencia); una orden del CLI devuelve las ofertas ordenadas por precio del primer año, y un agente pregunta por MCP qué tarifa le conviene y recibe la más barata a 3 años" width="820"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/nuncaeslupus/comparador-luz-gas/demo/demo.gif" alt="Vídeo: el comparador oficial de la CNMC dentro de tu IA; le das la factura en PDF, lee su QR, consulta las ofertas de hoy, las ordena por precio y explica cada una: cuál sale más barata a 3 años, cuál varía de precio y cuáles tienen permanencia" width="820"></p>
 
 **El comparador oficial de tarifas de luz y gas de la CNMC, como librería, CLI y servidor MCP.**
 
