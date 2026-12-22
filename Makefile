@@ -25,7 +25,7 @@ test-facturas:
 hero:  # redibuja la cabecera del README, docs/hero.svg y docs/hero.png (necesita Chromium)
 	uv run --with pillow python tools/hero.py
 
-REELSPEC ?= git+https://github.com/nuncaeslupus/reelspec
+REELSPEC ?= git+https://github.com/nuncaeslupus/reelspec@3da0c16242bc60a531b0af1030430c82e207499b
 
 demo:  # renderiza el vídeo del README, demo/demo.gif + demo/demo.mp4, desde demo/board.yaml (necesita uv, Chromium de Playwright y ffmpeg)
 	uvx --from "$(REELSPEC)" reelspec render demo/board.yaml --format gif,mp4 -o demo/demo

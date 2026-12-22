@@ -1,17 +1,30 @@
+# Vídeo del README: de la pregunta a la oferta más barata.
 version: 1
-title: comparador-luz-gas en 28 segundos
+title: "comparador-luz-gas: qué tarifa de luz te sale más barata"
 description: >-
-  El comparador oficial de la CNMC como librería, CLI y servidor MCP: de 83 parámetros a 3,
-  una orden del CLI que devuelve las ofertas ordenadas por precio y un agente que pregunta por MCP.
+  De 83 parámetros a 3, una orden del CLI devuelve las ofertas oficiales de la CNMC ordenadas por
+  precio, y un agente responde qué tarifa conviene a tres años.
 theme: theme.yaml
 preset: readme-gif
 defaults: { transition: fade }
 scenes:
-  # 1. Qué es.
-  - dur: 4
-    title: { text: comparador-luz-gas, sub: "El comparador oficial de la CNMC: librería, CLI y servidor MCP" }
+  # Why: what it is for.
+  - id: why
+    dur: 4.6
+    pace: hold
+    canvas:
+      elements:
+        - { id: logo, type: image, src: logo.svg, at: [179, 62, 52, 52] }
+        - { id: name, type: text, text: comparador-luz-gas, font: heading, size: 36, weight: 800, at: [243, 62, 437, 52] }
+        - { id: big, type: text, text: "¿Qué tarifa de luz\nte sale más barata?", font: heading, size: 46, weight: 800, align: center, at: [30, 150, 740, 119] }
+        - { id: sub, type: text, text: "Las ofertas oficiales de la CNMC, ordenadas por precio.\nEn tu terminal o con tu agente de IA.", size: 23, weight: 500, align: center, color: dim, at: [50, 299, 700, 72] }
+      timeline:
+        - { at: 0.1, target: logo, action: pop-in, dur: 0.4 }
+        - { at: 0.3, target: name, action: fade-in, dur: 0.4 }
+        - { at: 0.7, target: big, action: slide-in, from: bottom, by: 40, dur: 0.5 }
+        - { at: 1.3, target: sub, action: fade-in, dur: 0.5 }
   # 2. 83 parámetros se quedan en 3.
-  - dur: 5.5
+  - dur: 5.3
     canvas:
       elements:
         - { id: head, type: text, font: heading, size: 30, weight: 700, align: center, text: "La API de la CNMC pide", at: [0, 60, 800, 42] }
@@ -32,7 +45,7 @@ scenes:
         - { at: +0.2, target: p2, action: pop-in, dur: 0.4 }
         - { at: +0.2, target: p3, action: pop-in, dur: 0.4 }
   # 3. El CLI a la izquierda; las ofertas, ordenadas por precio, a la derecha.
-  - dur: 8.5
+  - dur: 7.8
     pace: hold
     canvas:
       elements:
@@ -89,7 +102,7 @@ scenes:
         - { at: 5.6, target: c5, action: fade-in, dur: 0.4 }
         - { at: +0, target: c6, action: fade-in, dur: 0.4 }
   # 4. Un agente pregunta por MCP.
-  - dur: 7.5
+  - dur: 7.4
     canvas:
       elements:
         - { id: win, type: frame-window, skin: macos-dark, title: Agente, at: [100, 25, 600, 400] }
@@ -103,7 +116,8 @@ scenes:
         - { at: 3.2, target: tc, action: set, status: done, result: "70 ofertas de 28 comercializadoras" }
         - { at: 3.6, target: a, action: fade-in, dur: 0.2 }
         - { at: 3.8, target: a, action: stream, cps: 40 }
-  - dur: 3.5
+  - dur: 4.2
+    pace: hold
     outro:
       text: comparador-luz-gas
       cmd: pip install comparador-luz-gas
