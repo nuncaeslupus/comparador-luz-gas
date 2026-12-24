@@ -78,46 +78,53 @@ scenes:
       elements:
         - { id: t, type: text, text: "Las ofertas de hoy, por precio", font: heading, size: 34, weight: 800, align: center, at: [0, 196, 800, 50] }
         - { id: l0, type: text, font: ui, size: 21, align: right, text: "PVPC", at: [40, 105, 220, 30] }
-        - { id: b0, type: shape, fill: accent, radius: 5, at: [280, 100, 2, 40] }
-        - { id: v0, type: text, font: code, size: 20, text: "653 €", at: [640, 106, 120, 28] }
+        - { id: v0, type: text, font: code, size: 20, text: "653 €", at: [280, 106, 90, 28] }
+        - { id: d0, type: text, font: ui, size: 20, weight: 700, color: accent, text: "La más barata", at: [402, 106, 200, 28] }
         - { id: l1, type: text, font: ui, size: 21, align: right, text: "Nufri horarios", at: [40, 163, 220, 30] }
-        - { id: b1, type: shape, fill: "#5aa9e6", radius: 5, at: [280, 158, 2, 40] }
-        - { id: v1, type: text, font: code, size: 20, text: "655 €", at: [640, 164, 120, 28] }
+        - { id: b1, type: shape, fill: "#5aa9e6", radius: 5, at: [390, 158, 2, 40] }
+        - { id: v1, type: text, font: code, size: 20, text: "655 €", at: [280, 164, 90, 28] }
+        - { id: d1, type: text, font: ui, size: 20, weight: 700, text: "+2 €", at: [456, 164, 90, 28] }
         - { id: l2, type: text, font: ui, size: 21, align: right, text: "niba Zen", at: [40, 221, 220, 30] }
-        - { id: b2, type: shape, fill: "#5aa9e6", radius: 5, at: [280, 216, 2, 40] }
-        - { id: v2, type: text, font: code, size: 20, text: "658 €", at: [640, 222, 120, 28] }
+        - { id: b2, type: shape, fill: "#5aa9e6", radius: 5, at: [390, 216, 2, 40] }
+        - { id: v2, type: text, font: code, size: 20, text: "658 €", at: [280, 222, 90, 28] }
+        - { id: d2, type: text, font: ui, size: 20, weight: 700, text: "+5 €", at: [537, 222, 90, 28] }
         - { id: l3, type: text, font: ui, size: 21, align: right, text: "Nufri universal", at: [40, 279, 220, 30] }
-        - { id: b3, type: shape, fill: "#5aa9e6", radius: 5, at: [280, 274, 2, 40] }
-        - { id: v3, type: text, font: code, size: 20, text: "662 €", at: [640, 280, 120, 28] }
+        - { id: b3, type: shape, fill: "#5aa9e6", radius: 5, at: [390, 274, 2, 40] }
+        - { id: v3, type: text, font: code, size: 20, text: "662 €", at: [280, 280, 90, 28] }
+        - { id: d3, type: text, font: ui, size: 20, weight: 700, text: "+9 €", at: [645, 280, 90, 28] }
         - { id: l4, type: text, font: ui, size: 21, align: right, text: "Plan Estrella Dúo", at: [40, 337, 220, 30] }
-        - { id: b4, type: shape, fill: "#5aa9e6", radius: 5, at: [280, 332, 2, 40] }
-        - { id: v4, type: text, font: code, size: 20, text: "663 €", at: [640, 338, 120, 28] }
-        - { id: best, type: shape, kind: ellipse, hand: true, fill: none, stroke: "#ff6b5b", stroke-width: 4, at: [622, 94, 100, 54] }
+        - { id: b4, type: shape, fill: "#5aa9e6", radius: 5, at: [390, 332, 2, 40] }
+        - { id: v4, type: text, font: code, size: 20, text: "663 €", at: [280, 338, 90, 28] }
+        - { id: d4, type: text, font: ui, size: 20, weight: 700, text: "+10 €", at: [672, 338, 90, 28] }
+        - { id: best, type: shape, kind: ellipse, hand: true, fill: none, stroke: "#ff6b5b", stroke-width: 4, at: [262, 94, 100, 54] }
       timeline:
         - { at: 0.2, target: t, action: pop-in, dur: 0.3 }
         - { at: 1.4, target: t, action: animate, to: { at: [0, 14] }, dur: 0.5, ease: in-out }
         - { at: 2.0, target: l0, action: fade-in, dur: 0.3 }
-        - { at: 2.0, target: b0, action: fade-in, dur: 0.1 }
-        - { at: 2.0, target: b0, action: grow, axis: x, origin: left, to: 330, dur: 0.6 }
         - { at: 2.4, target: v0, action: fade-in, dur: 0.3 }
+        - { at: 2.4, target: d0, action: fade-in, dur: 0.3 }
         - { at: 2.4, target: l1, action: fade-in, dur: 0.3 }
         - { at: 2.4, target: b1, action: fade-in, dur: 0.1 }
-        - { at: 2.4, target: b1, action: grow, axis: x, origin: left, to: 331, dur: 0.6 }
+        - { at: 2.4, target: b1, action: grow, axis: x, origin: left, to: 54, dur: 0.6 }
         - { at: 2.8, target: v1, action: fade-in, dur: 0.3 }
+        - { at: 2.8, target: d1, action: fade-in, dur: 0.3 }
         - { at: 2.7, target: l2, action: fade-in, dur: 0.3 }
         - { at: 2.7, target: b2, action: fade-in, dur: 0.1 }
-        - { at: 2.7, target: b2, action: grow, axis: x, origin: left, to: 332, dur: 0.6 }
+        - { at: 2.7, target: b2, action: grow, axis: x, origin: left, to: 135, dur: 0.6 }
         - { at: 3.1, target: v2, action: fade-in, dur: 0.3 }
+        - { at: 3.1, target: d2, action: fade-in, dur: 0.3 }
         - { at: 3.0, target: l3, action: fade-in, dur: 0.3 }
         - { at: 3.0, target: b3, action: fade-in, dur: 0.1 }
-        - { at: 3.0, target: b3, action: grow, axis: x, origin: left, to: 334, dur: 0.6 }
+        - { at: 3.0, target: b3, action: grow, axis: x, origin: left, to: 243, dur: 0.6 }
         - { at: 3.4, target: v3, action: fade-in, dur: 0.3 }
+        - { at: 3.4, target: d3, action: fade-in, dur: 0.3 }
         - { at: 3.4, target: l4, action: fade-in, dur: 0.3 }
         - { at: 3.4, target: b4, action: fade-in, dur: 0.1 }
-        - { at: 3.4, target: b4, action: grow, axis: x, origin: left, to: 335, dur: 0.6 }
+        - { at: 3.4, target: b4, action: grow, axis: x, origin: left, to: 270, dur: 0.6 }
         - { at: 3.8, target: v4, action: fade-in, dur: 0.3 }
+        - { at: 3.8, target: d4, action: fade-in, dur: 0.3 }
         - { at: 4.4, target: best, action: draw, dur: 0.7 }
-    overlays: [{ type: footnote, text: "Primer año. CNMC, 20/10/2026" }]
+    overlays: [{ type: footnote, text: "Las barras: lo que pagas de más el primer año. CNMC, 20/10/2026" }]
 
   # El contexto que da el análisis.
   - id: contexto
