@@ -151,205 +151,127 @@
   <svg x="64" y="64" width="66" height="66" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f1d27"/><path d="M26 10 L14 36 L24 36 L20 54 L34 26 L24 26 Z" fill="#f2b632"/><path d="M44 54 C36 54 32 48 33 41 C34 35 40 32 40 24 C46 29 52 36 52 44 C52 50 49 54 44 54 Z" fill="#5aa9e6"/><path d="M44 52 C41 52 39 49 40 46 C41 43 44 42 44 38 C47 41 48 44 48 47 C48 50 46 52 44 52 Z" fill="#0f1d27"/></svg>
   <rect x="64" y="64" width="66" height="66" rx="14.4375" fill="none" stroke="#4d6577" stroke-width="1.2"/>
   <text x="148" y="122" font-family="'Inter Display', Inter, sans-serif" font-size="70" font-weight="800" letter-spacing="-2"><tspan fill="#eef2f5">comparador-</tspan><tspan fill="#f2b632">luz</tspan><tspan fill="#eef2f5">-</tspan><tspan fill="#5aa9e6">gas</tspan></text>
-  <text x="68" y="164" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="25" font-weight="400" fill="#c9d4dd" text-anchor="start" letter-spacing="0" xml:space="preserve">El comparador oficial de la CNMC, sin el formulario.</text>
-  <text x="68" y="192" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="15" font-weight="400" fill="#8ea3b4" text-anchor="start" letter-spacing="0" xml:space="preserve">Tres datos entran, JSON ordenado por precio sale. Para scripts y LLMs.</text>
+  <text x="68" y="164" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="25" font-weight="400" fill="#c9d4dd" text-anchor="start" letter-spacing="0" xml:space="preserve">El comparador oficial de la CNMC, dentro de tu IA.</text>
+  <text x="68" y="192" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="15" font-weight="400" fill="#8ea3b4" text-anchor="start" letter-spacing="0" xml:space="preserve">Dale tu factura y te dice qué tarifa de luz o de gas te conviene, y por qué.</text>
   <rect x="842" y="62" width="376" height="64" fill="#0f1d27" stroke="#4d6577" stroke-width="1.2"/>
   <line x1="842" y1="98.0" x2="1218" y2="98.0" stroke="#4d6577"/>
   <line x1="1010.0" y1="98.0" x2="1010.0" y2="126" stroke="#4d6577"/>
   <text x="852" y="76" font-family="'DejaVu Sans Mono', monospace" font-size="8" font-weight="400" fill="#8ea3b4" text-anchor="start" letter-spacing="1.5" xml:space="preserve">PROYECTO</text>
   <text x="852" y="92" font-family="'DejaVu Sans Mono', monospace" font-size="14" font-weight="700" fill="#eef2f5" text-anchor="start" letter-spacing="0" xml:space="preserve">comparador-luz-gas</text>
   <text x="852.0" y="109" font-family="'DejaVu Sans Mono', monospace" font-size="8" font-weight="400" fill="#8ea3b4" text-anchor="start" letter-spacing="1.5" xml:space="preserve">FUENTE</text>
-  <text x="852.0" y="123" font-family="'DejaVu Sans Mono', monospace" font-size="11" font-weight="400" fill="#eef2f5" text-anchor="start" letter-spacing="0" xml:space="preserve">API pública de la CNMC</text>
-  <text x="1020.0" y="109" font-family="'DejaVu Sans Mono', monospace" font-size="8" font-weight="400" fill="#8ea3b4" text-anchor="start" letter-spacing="1.5" xml:space="preserve">SALIDA</text>
-  <text x="1020.0" y="123" font-family="'DejaVu Sans Mono', monospace" font-size="11" font-weight="400" fill="#f2b632" text-anchor="start" letter-spacing="0" xml:space="preserve">JSON · CLI · Python</text>
-  <text x="64" y="256" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#8ea3b4" text-anchor="start" letter-spacing="2" xml:space="preserve">ANTES · 83 PARÁMETROS</text>
-  <rect x="64" y="270.0" width="18.0" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="99" y="270.0" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="134" y="270.0" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="169" y="270.0" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="204" y="270.0" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="239" y="270.0" width="18.0" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="274" y="270.0" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="64" y="289.6" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="99" y="289.6" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="134" y="289.6" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="169" y="289.6" width="18.0" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="204" y="289.6" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="239" y="289.6" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="274" y="289.6" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="64" y="309.2" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="99" y="309.2" width="18.0" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="134" y="309.2" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="169" y="309.2" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="204" y="309.2" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="239" y="309.2" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="274" y="309.2" width="18.0" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="64" y="328.8" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="99" y="328.8" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="134" y="328.8" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="169" y="328.8" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="204" y="328.8" width="18.0" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="239" y="328.8" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="274" y="328.8" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="64" y="348.4" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="99" y="348.4" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="134" y="348.4" width="18.0" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="169" y="348.4" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="204" y="348.4" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="239" y="348.4" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="274" y="348.4" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="64" y="368.0" width="18.0" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="99" y="368.0" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="134" y="368.0" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="169" y="368.0" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="204" y="368.0" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="239" y="368.0" width="18.0" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="274" y="368.0" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="64" y="387.6" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="99" y="387.6" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="134" y="387.6" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="169" y="387.6" width="18.0" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="204" y="387.6" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="239" y="387.6" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="274" y="387.6" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="64" y="407.20000000000005" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="99" y="407.20000000000005" width="18.0" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="134" y="407.20000000000005" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="169" y="407.20000000000005" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="204" y="407.20000000000005" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="239" y="407.20000000000005" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="274" y="407.20000000000005" width="18.0" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="64" y="426.8" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="99" y="426.8" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="134" y="426.8" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="169" y="426.8" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="204" y="426.8" width="18.0" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="239" y="426.8" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="274" y="426.8" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="64" y="446.4" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="99" y="446.4" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="134" y="446.4" width="18.0" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="169" y="446.4" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="204" y="446.4" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="239" y="446.4" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="274" y="446.4" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="64" y="466.0" width="18.0" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="99" y="466.0" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="134" y="466.0" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="169" y="466.0" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="204" y="466.0" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="239" y="466.0" width="18.0" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="274" y="466.0" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="64" y="485.6" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="99" y="485.6" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="134" y="485.6" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="169" y="485.6" width="18.0" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="204" y="485.6" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <rect x="239" y="485.6" width="30" height="11" rx="2" fill="#152836" stroke="#4d6577" stroke-width="0.7"/>
-  <text x="380" y="256" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#f2b632" text-anchor="start" letter-spacing="2" xml:space="preserve">AHORA · 3 DATOS</text>
-  <text x="380" y="280" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" font-weight="400" fill="#8ea3b4" text-anchor="start" letter-spacing="0" xml:space="preserve">código postal</text>
-  <rect x="380" y="286" width="270" height="26" rx="4" fill="#152836" stroke="#f2b632" stroke-width="1.2"/>
-  <text x="390" y="304" font-family="'DejaVu Sans Mono', monospace" font-size="13" font-weight="400" fill="#eef2f5" text-anchor="start" letter-spacing="0" xml:space="preserve">28013</text>
-  <text x="380" y="330" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" font-weight="400" fill="#8ea3b4" text-anchor="start" letter-spacing="0" xml:space="preserve">consumo luz</text>
-  <rect x="380" y="336" width="270" height="26" rx="4" fill="#152836" stroke="#f2b632" stroke-width="1.2"/>
-  <text x="390" y="354" font-family="'DejaVu Sans Mono', monospace" font-size="13" font-weight="400" fill="#eef2f5" text-anchor="start" letter-spacing="0" xml:space="preserve">2600 kWh/año</text>
-  <text x="380" y="380" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" font-weight="400" fill="#8ea3b4" text-anchor="start" letter-spacing="0" xml:space="preserve">potencia</text>
-  <rect x="380" y="386" width="270" height="26" rx="4" fill="#152836" stroke="#f2b632" stroke-width="1.2"/>
-  <text x="390" y="404" font-family="'DejaVu Sans Mono', monospace" font-size="13" font-weight="400" fill="#eef2f5" text-anchor="start" letter-spacing="0" xml:space="preserve">3,45 kW</text>
-  <rect x="380" y="430" width="62" height="62" fill="#eef2f5" rx="2"/>
-  <rect x="381.8235294117647" y="431.8235294117647" width="14.588235294117647" height="14.588235294117647" fill="none" stroke="#0f1d27" stroke-width="3.6470588235294117"/>
-  <rect x="386.38235294117646" y="436.38235294117646" width="5.470588235294118" height="5.470588235294118" fill="#0f1d27"/>
-  <rect x="425.5882352941176" y="431.8235294117647" width="14.588235294117647" height="14.588235294117647" fill="none" stroke="#0f1d27" stroke-width="3.6470588235294117"/>
-  <rect x="430.1470588235294" y="436.38235294117646" width="5.470588235294118" height="5.470588235294118" fill="#0f1d27"/>
-  <rect x="381.8235294117647" y="475.5882352941176" width="14.588235294117647" height="14.588235294117647" fill="none" stroke="#0f1d27" stroke-width="3.6470588235294117"/>
-  <rect x="386.38235294117646" y="480.1470588235294" width="5.470588235294118" height="5.470588235294118" fill="#0f1d27"/>
-  <rect x="380.0" y="451.88235294117646" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="380.0" y="462.8235294117647" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="387.29411764705884" y="455.52941176470586" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="387.29411764705884" y="466.47058823529414" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="390.94117647058823" y="451.88235294117646" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="390.94117647058823" y="462.8235294117647" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="398.2352941176471" y="455.52941176470586" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="398.2352941176471" y="466.47058823529414" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="401.88235294117646" y="430.0" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="401.88235294117646" y="440.94117647058823" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="401.88235294117646" y="451.88235294117646" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="401.88235294117646" y="462.8235294117647" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="401.88235294117646" y="473.7647058823529" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="401.88235294117646" y="484.70588235294116" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="409.1764705882353" y="433.6470588235294" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="409.1764705882353" y="444.5882352941176" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="409.1764705882353" y="455.52941176470586" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="409.1764705882353" y="466.47058823529414" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="409.1764705882353" y="477.4117647058824" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="409.1764705882353" y="488.3529411764706" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="412.8235294117647" y="430.0" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="412.8235294117647" y="440.94117647058823" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="412.8235294117647" y="451.88235294117646" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="412.8235294117647" y="462.8235294117647" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="412.8235294117647" y="473.7647058823529" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="412.8235294117647" y="484.70588235294116" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="420.11764705882354" y="455.52941176470586" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="420.11764705882354" y="466.47058823529414" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="420.11764705882354" y="477.4117647058824" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="420.11764705882354" y="488.3529411764706" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="423.7647058823529" y="451.88235294117646" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="423.7647058823529" y="462.8235294117647" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="423.7647058823529" y="473.7647058823529" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="423.7647058823529" y="484.70588235294116" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="431.05882352941177" y="455.52941176470586" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="431.05882352941177" y="466.47058823529414" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="431.05882352941177" y="477.4117647058824" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="431.05882352941177" y="488.3529411764706" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="434.70588235294116" y="451.88235294117646" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="434.70588235294116" y="462.8235294117647" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="434.70588235294116" y="473.7647058823529" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <rect x="434.70588235294116" y="484.70588235294116" width="3.6470588235294117" height="3.6470588235294117" fill="#0f1d27"/>
-  <text x="456" y="456" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="400" fill="#eef2f5" text-anchor="start" letter-spacing="0" xml:space="preserve">o el QR de tu factura,</text>
-  <text x="456" y="475" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="400" fill="#8ea3b4" text-anchor="start" letter-spacing="0" xml:space="preserve">sin teclear nada</text>
-  <text x="740" y="256" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#f2b632" text-anchor="start" letter-spacing="2" xml:space="preserve">OFERTAS · DE MÁS BARATA A MÁS CARA</text>
-  <text x="740" y="287" font-family="'DejaVu Sans Mono', monospace" font-size="12" font-weight="400" fill="#8ea3b4" text-anchor="start" letter-spacing="0" xml:space="preserve">1</text>
-  <text x="762" y="287" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="400" fill="#eef2f5" text-anchor="start" letter-spacing="0" xml:space="preserve">Comercializadora A</text>
-  <rect x="922" y="274" width="90.0" height="18" rx="3" fill="#f2b632"/>
-  <text x="1218" y="287" font-family="'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="400" fill="#eef2f5" text-anchor="end" letter-spacing="0" xml:space="preserve">590 €/año</text>
-  <text x="740" y="321" font-family="'DejaVu Sans Mono', monospace" font-size="12" font-weight="400" fill="#8ea3b4" text-anchor="start" letter-spacing="0" xml:space="preserve">2</text>
-  <text x="762" y="321" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="400" fill="#c9d4dd" text-anchor="start" letter-spacing="0" xml:space="preserve">Comercializadora B</text>
-  <rect x="922" y="308" width="111.8018018018018" height="18" rx="3" fill="#2b4457"/>
-  <text x="1218" y="321" font-family="'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="400" fill="#8ea3b4" text-anchor="end" letter-spacing="0" xml:space="preserve">612 €/año</text>
-  <text x="740" y="355" font-family="'DejaVu Sans Mono', monospace" font-size="12" font-weight="400" fill="#8ea3b4" text-anchor="start" letter-spacing="0" xml:space="preserve">3</text>
-  <text x="762" y="355" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="400" fill="#c9d4dd" text-anchor="start" letter-spacing="0" xml:space="preserve">Comercializadora C</text>
-  <rect x="922" y="342" width="136.57657657657657" height="18" rx="3" fill="#2b4457"/>
-  <text x="1218" y="355" font-family="'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="400" fill="#8ea3b4" text-anchor="end" letter-spacing="0" xml:space="preserve">637 €/año</text>
-  <text x="740" y="389" font-family="'DejaVu Sans Mono', monospace" font-size="12" font-weight="400" fill="#8ea3b4" text-anchor="start" letter-spacing="0" xml:space="preserve">4</text>
-  <text x="762" y="389" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="400" fill="#c9d4dd" text-anchor="start" letter-spacing="0" xml:space="preserve">Comercializadora D</text>
-  <rect x="922" y="376" width="163.33333333333331" height="18" rx="3" fill="#2b4457"/>
-  <text x="1218" y="389" font-family="'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="400" fill="#8ea3b4" text-anchor="end" letter-spacing="0" xml:space="preserve">664 €/año</text>
-  <text x="740" y="423" font-family="'DejaVu Sans Mono', monospace" font-size="12" font-weight="400" fill="#8ea3b4" text-anchor="start" letter-spacing="0" xml:space="preserve">5</text>
-  <text x="762" y="423" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="400" fill="#c9d4dd" text-anchor="start" letter-spacing="0" xml:space="preserve">Comercializadora E</text>
-  <rect x="922" y="410" width="200.0" height="18" rx="3" fill="#2b4457"/>
-  <text x="1218" y="423" font-family="'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="400" fill="#8ea3b4" text-anchor="end" letter-spacing="0" xml:space="preserve">701 €/año</text>
-  <rect x="740" y="452" width="478" height="46" rx="5" fill="none" stroke="#f2b632" stroke-width="1.2" stroke-dasharray="4 3"/>
-  <text x="754" y="471" font-family="'DejaVu Sans Mono', monospace" font-size="12" font-weight="700" fill="#f2b632" text-anchor="start" letter-spacing="0" xml:space="preserve">grandes_ausentes</text>
-  <text x="754" y="488" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12" font-weight="400" fill="#c9d4dd" text-anchor="start" letter-spacing="0" xml:space="preserve">cada respuesta dice qué comercializadoras grandes faltan</text>
+  <text x="852.0" y="123" font-family="'DejaVu Sans Mono', monospace" font-size="11" font-weight="400" fill="#eef2f5" text-anchor="start" letter-spacing="0" xml:space="preserve">CNMC, oficial</text>
+  <text x="1020.0" y="109" font-family="'DejaVu Sans Mono', monospace" font-size="8" font-weight="400" fill="#8ea3b4" text-anchor="start" letter-spacing="1.5" xml:space="preserve">USO</text>
+  <text x="1020.0" y="123" font-family="'DejaVu Sans Mono', monospace" font-size="11" font-weight="400" fill="#f2b632" text-anchor="start" letter-spacing="0" xml:space="preserve">IA · CLI · Python</text>
+  <text x="64" y="256" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#f2b632" text-anchor="start" letter-spacing="2" xml:space="preserve">1 · DALE TU FACTURA</text>
+  <rect x="64" y="270" width="296" height="124" rx="16" fill="#152836" stroke="#f2b632" stroke-width="1.4"/>
+  <rect x="80" y="286" width="148" height="34" rx="8" fill="#0f1d27" stroke="#4d6577"/>
+  <text x="94" y="308" font-family="'DejaVu Sans Mono', monospace" font-size="14" font-weight="700" fill="#f2b632" text-anchor="start" letter-spacing="0" xml:space="preserve">factura.pdf</text>
+  <text x="80" y="350" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="20" font-weight="700" fill="#eef2f5" text-anchor="start" letter-spacing="0" xml:space="preserve">¿Qué tarifa de luz</text>
+  <text x="80" y="376" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="20" font-weight="700" fill="#eef2f5" text-anchor="start" letter-spacing="0" xml:space="preserve">me conviene?</text>
+  <rect x="64" y="418" width="70" height="70" fill="#eef2f5" rx="2"/>
+  <rect x="66.05882352941177" y="420.05882352941177" width="16.470588235294116" height="16.470588235294116" fill="none" stroke="#0f1d27" stroke-width="4.117647058823529"/>
+  <rect x="71.20588235294117" y="425.20588235294116" width="6.1764705882352935" height="6.1764705882352935" fill="#0f1d27"/>
+  <rect x="115.47058823529412" y="420.05882352941177" width="16.470588235294116" height="16.470588235294116" fill="none" stroke="#0f1d27" stroke-width="4.117647058823529"/>
+  <rect x="120.61764705882352" y="425.20588235294116" width="6.1764705882352935" height="6.1764705882352935" fill="#0f1d27"/>
+  <rect x="66.05882352941177" y="469.47058823529414" width="16.470588235294116" height="16.470588235294116" fill="none" stroke="#0f1d27" stroke-width="4.117647058823529"/>
+  <rect x="71.20588235294117" y="474.61764705882354" width="6.1764705882352935" height="6.1764705882352935" fill="#0f1d27"/>
+  <rect x="64.0" y="442.70588235294116" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="64.0" y="455.05882352941177" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="72.23529411764706" y="446.8235294117647" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="72.23529411764706" y="459.1764705882353" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="76.35294117647058" y="442.70588235294116" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="76.35294117647058" y="455.05882352941177" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="84.58823529411765" y="446.8235294117647" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="84.58823529411765" y="459.1764705882353" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="88.70588235294117" y="418.0" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="88.70588235294117" y="430.3529411764706" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="88.70588235294117" y="442.70588235294116" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="88.70588235294117" y="455.05882352941177" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="88.70588235294117" y="467.4117647058823" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="88.70588235294117" y="479.7647058823529" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="96.94117647058823" y="422.11764705882354" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="96.94117647058823" y="434.47058823529414" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="96.94117647058823" y="446.8235294117647" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="96.94117647058823" y="459.1764705882353" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="96.94117647058823" y="471.52941176470586" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="96.94117647058823" y="483.88235294117646" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="101.05882352941177" y="418.0" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="101.05882352941177" y="430.3529411764706" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="101.05882352941177" y="442.70588235294116" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="101.05882352941177" y="455.05882352941177" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="101.05882352941177" y="467.4117647058823" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="101.05882352941177" y="479.7647058823529" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="109.29411764705881" y="446.8235294117647" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="109.29411764705881" y="459.1764705882353" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="109.29411764705881" y="471.52941176470586" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="109.29411764705881" y="483.88235294117646" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="113.41176470588235" y="442.70588235294116" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="113.41176470588235" y="455.05882352941177" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="113.41176470588235" y="467.4117647058823" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="113.41176470588235" y="479.7647058823529" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="121.6470588235294" y="446.8235294117647" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="121.6470588235294" y="459.1764705882353" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="121.6470588235294" y="471.52941176470586" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="121.6470588235294" y="483.88235294117646" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="125.76470588235293" y="442.70588235294116" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="125.76470588235293" y="455.05882352941177" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="125.76470588235293" y="467.4117647058823" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <rect x="125.76470588235293" y="479.7647058823529" width="4.117647058823529" height="4.117647058823529" fill="#0f1d27"/>
+  <text x="150" y="448" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="14" font-weight="400" fill="#eef2f5" text-anchor="start" letter-spacing="0" xml:space="preserve">Lee el QR de la factura.</text>
+  <text x="150" y="470" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="400" fill="#8ea3b4" text-anchor="start" letter-spacing="0" xml:space="preserve">Sin factura, basta tu código</text>
+  <text x="150" y="487" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="400" fill="#8ea3b4" text-anchor="start" letter-spacing="0" xml:space="preserve">postal y tu consumo.</text>
+  <text x="424" y="256" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#f2b632" text-anchor="start" letter-spacing="2" xml:space="preserve">2 · LAS OFERTAS DE HOY, POR PRECIO</text>
+  <text x="424" y="294" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="15" font-weight="400" fill="#eef2f5" text-anchor="start" letter-spacing="0" xml:space="preserve">Compañía A</text>
+  <text x="596" y="294" font-family="'DejaVu Sans Mono', monospace" font-size="15" font-weight="400" fill="#eef2f5" text-anchor="end" letter-spacing="0" xml:space="preserve">590 €</text>
+  <text x="616" y="294" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="15" font-weight="700" fill="#f2b632" text-anchor="start" letter-spacing="0" xml:space="preserve">la más barata</text>
+  <text x="424" y="338" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="15" font-weight="400" fill="#c9d4dd" text-anchor="start" letter-spacing="0" xml:space="preserve">Compañía B</text>
+  <text x="596" y="338" font-family="'DejaVu Sans Mono', monospace" font-size="15" font-weight="400" fill="#eef2f5" text-anchor="end" letter-spacing="0" xml:space="preserve">612 €</text>
+  <rect x="616" y="322" width="19.0" height="22" rx="4" fill="#5aa9e6"/>
+  <text x="643.027027027027" y="338" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" fill="#eef2f5" text-anchor="start" letter-spacing="0" xml:space="preserve">+22 €</text>
+  <text x="424" y="382" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="15" font-weight="400" fill="#c9d4dd" text-anchor="start" letter-spacing="0" xml:space="preserve">Compañía C</text>
+  <text x="596" y="382" font-family="'DejaVu Sans Mono', monospace" font-size="15" font-weight="400" fill="#eef2f5" text-anchor="end" letter-spacing="0" xml:space="preserve">637 €</text>
+  <rect x="616" y="366" width="40.6" height="22" rx="4" fill="#5aa9e6"/>
+  <text x="664.6486486486486" y="382" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" fill="#eef2f5" text-anchor="start" letter-spacing="0" xml:space="preserve">+47 €</text>
+  <text x="424" y="426" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="15" font-weight="400" fill="#c9d4dd" text-anchor="start" letter-spacing="0" xml:space="preserve">Compañía D</text>
+  <text x="596" y="426" font-family="'DejaVu Sans Mono', monospace" font-size="15" font-weight="400" fill="#eef2f5" text-anchor="end" letter-spacing="0" xml:space="preserve">664 €</text>
+  <rect x="616" y="410" width="64.0" height="22" rx="4" fill="#5aa9e6"/>
+  <text x="688.0" y="426" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" fill="#eef2f5" text-anchor="start" letter-spacing="0" xml:space="preserve">+74 €</text>
+  <text x="424" y="470" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="15" font-weight="400" fill="#c9d4dd" text-anchor="start" letter-spacing="0" xml:space="preserve">Compañía E</text>
+  <text x="596" y="470" font-family="'DejaVu Sans Mono', monospace" font-size="15" font-weight="400" fill="#eef2f5" text-anchor="end" letter-spacing="0" xml:space="preserve">701 €</text>
+  <rect x="616" y="454" width="96.0" height="22" rx="4" fill="#5aa9e6"/>
+  <text x="720.0" y="470" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" fill="#eef2f5" text-anchor="start" letter-spacing="0" xml:space="preserve">+111 €</text>
+  <text x="846" y="256" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#f2b632" text-anchor="start" letter-spacing="2" xml:space="preserve">3 · Y TE EXPLICA CADA UNA</text>
+  <rect x="846" y="270" width="372" height="66" rx="8" fill="#152836" stroke="#4d6577" stroke-width="0.8"/>
+  <text x="860" y="308" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="15" font-weight="700" fill="#f2b632" text-anchor="start" letter-spacing="0" xml:space="preserve">Compañía B</text>
+  <text x="980" y="298" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="400" fill="#eef2f5" text-anchor="start" letter-spacing="0" xml:space="preserve">La más barata a 3 años.</text>
+  <text x="980" y="318" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="400" fill="#c9d4dd" text-anchor="start" letter-spacing="0" xml:space="preserve">Solo para clientes nuevos.</text>
+  <rect x="846" y="348" width="372" height="66" rx="8" fill="#152836" stroke="#4d6577" stroke-width="0.8"/>
+  <text x="860" y="386" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="15" font-weight="700" fill="#f2b632" text-anchor="start" letter-spacing="0" xml:space="preserve">Compañía C</text>
+  <text x="980" y="376" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="400" fill="#eef2f5" text-anchor="start" letter-spacing="0" xml:space="preserve">Tiene permanencia.</text>
+  <text x="980" y="396" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="400" fill="#c9d4dd" text-anchor="start" letter-spacing="0" xml:space="preserve">Si te vas antes, pagas penalización.</text>
+  <rect x="846" y="426" width="372" height="66" rx="8" fill="#152836" stroke="#4d6577" stroke-width="0.8"/>
+  <text x="860" y="464" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="15" font-weight="700" fill="#f2b632" text-anchor="start" letter-spacing="0" xml:space="preserve">Las que faltan</text>
+  <text x="980" y="454" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="400" fill="#eef2f5" text-anchor="start" letter-spacing="0" xml:space="preserve">Te avisa de qué compañías</text>
+  <text x="980" y="474" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="400" fill="#c9d4dd" text-anchor="start" letter-spacing="0" xml:space="preserve">grandes no están en la CNMC.</text>
   <rect x="64" y="544" width="372" height="40" rx="4" fill="#152836" stroke="#4d6577" stroke-width="0.8"/>
   <rect x="64" y="544" width="4" height="40" rx="2" fill="#5aa9e6"/>
-  <text x="80" y="569" font-family="'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="700" fill="#5aa9e6" text-anchor="start" letter-spacing="0" xml:space="preserve">sin autenticación</text>
-  <text x="219.2" y="569" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12" font-weight="400" fill="#c9d4dd" text-anchor="start" letter-spacing="0" xml:space="preserve">la misma API pública que usa la web</text>
+  <text x="80" y="569" font-family="'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="700" fill="#5aa9e6" text-anchor="start" letter-spacing="0" xml:space="preserve">datos oficiales</text>
+  <text x="204.0" y="569" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12" font-weight="400" fill="#c9d4dd" text-anchor="start" letter-spacing="0" xml:space="preserve">lo que publica hoy la CNMC</text>
   <rect x="449" y="544" width="372" height="40" rx="4" fill="#152836" stroke="#4d6577" stroke-width="0.8"/>
   <rect x="449" y="544" width="4" height="40" rx="2" fill="#5aa9e6"/>
   <text x="465" y="569" font-family="'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="700" fill="#5aa9e6" text-anchor="start" letter-spacing="0" xml:space="preserve">luz, gas o ambas</text>
   <text x="596.6" y="569" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12" font-weight="400" fill="#c9d4dd" text-anchor="start" letter-spacing="0" xml:space="preserve">con o sin permanencia</text>
   <rect x="834" y="544" width="372" height="40" rx="4" fill="#152836" stroke="#4d6577" stroke-width="0.8"/>
   <rect x="834" y="544" width="4" height="40" rx="2" fill="#5aa9e6"/>
-  <text x="850" y="569" font-family="'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="700" fill="#5aa9e6" text-anchor="start" letter-spacing="0" xml:space="preserve">una petición</text>
-  <text x="951.2" y="569" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12" font-weight="400" fill="#c9d4dd" text-anchor="start" letter-spacing="0" xml:space="preserve">lo que tarde la CNMC, nada más</text>
+  <text x="850" y="569" font-family="'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="700" fill="#5aa9e6" text-anchor="start" letter-spacing="0" xml:space="preserve">MCP, CLI o Python</text>
+  <text x="989.2" y="569" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12" font-weight="400" fill="#c9d4dd" text-anchor="start" letter-spacing="0" xml:space="preserve">para cualquier agente de IA</text>
   <rect x="765.1" y="594" width="460.9" height="32" rx="16" fill="#0f1d27" stroke="#e07a45" stroke-width="1.5"/>
   <svg x="773.1" y="599.0" width="22" height="22" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#d97756"/><g><path transform="translate(19 28) rotate(-14) scale(0.72)" d="M-3 18 L-3 -2.6 A8 8 0 0 1 -2.5 -17.6 L-2.5 -11 L2.5 -11 L2.5 -17.6 A8 8 0 0 1 3 -2.6 L3 18 Q0 20.5 -3 18 Z" fill="#faf9f5"/><path transform="translate(32 26) rotate(6) scale(0.72)" d="M-11 -17 Q-11 -18.5 -9 -18.5 L10 -18.5 Q12 -18.5 12 -16 L12 -11.5 Q12 -10 10 -10 L2.5 -10 L2.5 18 Q0 20 -2.5 18 L-2.5 -10 L-9 -10 Q-11 -10 -11 -12 Z" fill="#faf9f5"/><path transform="translate(45 28) rotate(18) scale(0.72)" d="M-4.5 4 Q-4.5 1 -1.8 1 L-1.8 -13 L-3 -15.5 L-3 -17.5 L3 -17.5 L3 -15.5 L1.8 -13 L1.8 1 Q4.5 1 4.5 4 L4.5 15 Q4.5 18.5 0 18.5 Q-4.5 18.5 -4.5 15 Z" fill="#faf9f5"/><path d="M12 46 C22 40 30 50 40 43 C46 39 50 41 53 40" fill="none" stroke="#191919" stroke-width="1.6"/><circle cx="12" cy="46" r="2.4" fill="#191919"/><circle cx="53" cy="40" r="2.4" fill="none" stroke="#191919" stroke-width="1.6"/></g></svg>
   <text x="803.1" y="614.3" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12" font-weight="400" fill="#8ea3b4" text-anchor="start" letter-spacing="0" xml:space="preserve">built with</text>
   <text x="860.6" y="615.3" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="15" font-weight="700" fill="#e07a45" text-anchor="start" letter-spacing="0" xml:space="preserve">claude-arsenal</text>
   <text x="983.2" y="613.6" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="400" fill="#8ea3b4" text-anchor="start" letter-spacing="0" xml:space="preserve">github.com/nuncaeslupus/claude-arsenal</text>
-  <line x1="320" y1="345" x2="362" y2="345" stroke="#f2b632" stroke-width="1.6" stroke-dasharray="5 3"/>
-  <path d="M359,339 L368,345 L359,351" fill="none" stroke="#f2b632" stroke-width="1.6"/>
-  <line x1="670" y1="345" x2="722" y2="345" stroke="#f2b632" stroke-width="1.6" stroke-dasharray="5 3"/>
-  <path d="M719,339 L728,345 L719,351" fill="none" stroke="#f2b632" stroke-width="1.6"/>
+  <line x1="372" y1="332" x2="406" y2="332" stroke="#f2b632" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <path d="M403,326 L412,332 L403,338" fill="none" stroke="#f2b632" stroke-width="1.6"/>
+  <line x1="788" y1="332" x2="828" y2="332" stroke="#f2b632" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <path d="M825,326 L834,332 L825,338" fill="none" stroke="#f2b632" stroke-width="1.6"/>
 </svg>
