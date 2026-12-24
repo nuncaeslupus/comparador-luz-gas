@@ -92,6 +92,7 @@ scenes:
         - { id: l4, type: text, font: ui, size: 21, align: right, text: "Plan Estrella Dúo", at: [40, 337, 220, 30] }
         - { id: b4, type: shape, fill: "#5aa9e6", radius: 5, at: [280, 332, 2, 40] }
         - { id: v4, type: text, font: code, size: 20, text: "663 €", at: [640, 338, 120, 28] }
+        - { id: best, type: shape, kind: ellipse, hand: true, fill: none, stroke: "#ff6b5b", stroke-width: 4, at: [622, 94, 100, 54] }
       timeline:
         - { at: 0.2, target: t, action: pop-in, dur: 0.3 }
         - { at: 1.4, target: t, action: animate, to: { at: [0, 14] }, dur: 0.5, ease: in-out }
@@ -115,6 +116,7 @@ scenes:
         - { at: 3.4, target: b4, action: fade-in, dur: 0.1 }
         - { at: 3.4, target: b4, action: grow, axis: x, origin: left, to: 335, dur: 0.6 }
         - { at: 3.8, target: v4, action: fade-in, dur: 0.3 }
+        - { at: 4.4, target: best, action: draw, dur: 0.7 }
     overlays: [{ type: footnote, text: "Primer año. CNMC, 20/10/2026" }]
 
   # El contexto que da el análisis.
@@ -145,19 +147,31 @@ scenes:
 
   # How to get it.
   - id: try
-    dur: 5
+    dur: 7.8
     pace: hold
     canvas:
       size: [800, 450]
       elements:
-        - { id: logo, type: image, src: logo.svg, at: [53, 84, 80, 80] }
-        - { id: name, type: html, src: { html: '<div style="font:800 60px/80px Inter,sans-serif;letter-spacing:-1.2px;color:#eef2f5;white-space:nowrap">comparador-<span style="color:#f2b632">luz-gas</span></div>' }, at: [151, 84, 608, 80] }
-        - { id: pill, type: shape, kind: rect, radius: 27, fill: panel, at: [156, 206, 488, 54] }
-        - { id: cmd, type: text, font: code, size: 24, text: "pip install comparador-luz-gas", align: center, at: [156, 216, 488, 34] }
-        - { id: url, type: text, text: github.com/nuncaeslupus/comparador-luz-gas, size: 20, align: center, at: [50, 286, 700, 30] }
+        - { id: logo, type: image, src: logo.svg, at: [53, 28, 80, 80] }
+        - { id: name, type: html, src: { html: '<div style="font:800 60px/80px Inter,sans-serif;letter-spacing:-1.2px;color:#eef2f5;white-space:nowrap">comparador-<span style="color:#f2b632">luz-gas</span></div>' }, at: [151, 28, 608, 80] }
+        - { id: pill, type: shape, kind: rect, radius: 27, fill: panel, at: [156, 134, 488, 54] }
+        - { id: cmd, type: text, font: code, size: 24, text: "pip install comparador-luz-gas", align: center, at: [156, 144, 488, 34] }
+        - { id: url, type: text, text: github.com/nuncaeslupus/comparador-luz-gas, size: 20, align: center, at: [50, 370, 700, 30] }
+        # Or let the agent do it.
+        - { id: or, type: text, text: "o", size: 22, weight: 600, align: center, at: [350, 202, 100, 32] }
+        - { id: box, type: shape, kind: rect, radius: 30, fill: "#ffffff", stroke: accent, stroke-width: 2, at: [90, 244, 620, 60] }
+        - { id: chat, type: text, text: "Usa comparador-luz-gas con mi factura", size: 23, weight: 600, color: "#1f1b2e", at: [118, 258, 530, 32] }
+        - { id: go, type: icon, name: send, color: "#3a4bd0", at: [660, 260, 28, 28] }
+        - { id: free, type: text, text: "Gratis y de código abierto", size: 22, weight: 700, align: center, at: [50, 328, 700, 32] }
       timeline:
         - { at: 0.1, target: logo, action: fade-in, dur: 0.4 }
         - { at: 0.1, target: name, action: fade-in, dur: 0.4 }
         - { at: 0.9, target: pill, action: fade-in, dur: 0.4 }
         - { at: 0.9, target: cmd, action: fade-in, dur: 0.4 }
-        - { at: 1.3, target: url, action: fade-in, dur: 0.4 }
+        - { at: 1.9, target: or, action: fade-in, dur: 0.3 }
+        - { at: 2.3, target: box, action: pop-in, dur: 0.4 }
+        - { at: 2.3, target: go, action: fade-in, dur: 0.4 }
+        - { at: 2.8, target: chat, action: typewriter, dur: 1.5 }
+        - { at: 4.4, target: go, action: pulse, dur: 0.5 }
+        - { at: 4.8, target: free, action: fade-in, dur: 0.4 }
+        - { at: 4.8, target: url, action: fade-in, dur: 0.4 }
