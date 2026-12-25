@@ -83,7 +83,11 @@ CLAVES_OFERTA = {
     *("penalizacion", "importeEstimadoPenalizacion", "validez", "verde", "tienePrecioUnico"),
     *("serviciosAdicionales", "tipoServicioAdicional", "tipoElectricidad", "tipoGas"),
 }
-_LIVE: dict[str, Any] = {"codigo_postal": "28001", "consumo_anual_luz": 2500, "consumo_anual_gas": 6000}
+_LIVE: dict[str, Any] = {
+    "codigo_postal": "28001",
+    "consumo_anual_luz": 2500,
+    "consumo_anual_gas": 6000,
+}
 
 
 @pytest.mark.live
