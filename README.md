@@ -15,28 +15,61 @@
 <!-- /claude-arsenal:attribution -->
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/nuncaeslupus/comparador-luz-gas/main/docs/hero.png" width="100%" alt="comparador-luz-gas: los 83 parámetros del formulario de la CNMC se quedan en tres datos, código postal, consumo y potencia, o el QR de la factura, y salen las ofertas ordenadas de más barata a más cara, con el aviso de qué comercializadoras grandes faltan">
+  <img src="https://raw.githubusercontent.com/nuncaeslupus/comparador-luz-gas/main/docs/hero.png" width="100%" alt="comparador-luz-gas: le das tu factura a tu IA, ve las ofertas de hoy de la CNMC ordenadas por precio y te explica cada una: cuál sale mejor a 3 años, cuál tiene permanencia y qué compañías grandes faltan">
 </p>
 
 <p align="center"><img src="https://raw.githubusercontent.com/nuncaeslupus/comparador-luz-gas/demo/demo.gif" alt="Vídeo: el comparador oficial de la CNMC dentro de tu IA; le das la factura en PDF, lee su QR, consulta las ofertas de hoy, las ordena por precio y explica cada una: cuál sale más barata a 3 años, cuál varía de precio y cuáles tienen permanencia" width="820"></p>
 
-**El comparador oficial de tarifas de luz y gas de la CNMC, como librería, CLI y servidor MCP.**
+**El comparador oficial de luz y gas de la CNMC, dentro de tu IA.**
 
-El [comparador de la CNMC](https://comparador.cnmc.gob.es/) es la única comparativa
-oficial de ofertas de energía en España, pero solo se usa a través de un formulario web;
-su API pública pide 83 parámetros por consulta. Este proyecto la reduce a tres datos
-(código postal, consumo, potencia) o al QR de la factura, y devuelve las ofertas en JSON
-ordenadas por precio, con un análisis a varios años y el aviso de qué comercializadoras
-grandes no están en el comparador.
+Dale tu factura a tu asistente y pregúntale qué tarifa te conviene. Consulta las ofertas
+de hoy en el [comparador de la CNMC](https://comparador.cnmc.gob.es/), la única comparativa
+oficial de España, las ordena por precio y te explica cada una:
+
+- cuál sale más barata a varios años, y no solo el primero;
+- cuáles tienen permanencia, y cuánto cuesta irse antes;
+- cuáles son solo para clientes nuevos, y cuál cambia de precio con el mercado;
+- qué compañías grandes no están en el comparador.
+
+Es gratis, no necesita cuenta y también funciona como programa de terminal y como librería
+de Python.
 
 ## Inicio rápido
+
+### Con tu IA
+
+Necesitas [uv](https://docs.astral.sh/uv/getting-started/installation/). En Claude Code:
+
+```bash
+claude mcp add comparador-luz-gas -- uvx --from "comparador-luz-gas[facturas]" comparador-luz-gas mcp
+```
+
+En cualquier otra aplicación con MCP, añade esto a su configuración:
+
+```json
+{
+  "mcpServers": {
+    "comparador-luz-gas": {
+      "command": "uvx",
+      "args": ["--from", "comparador-luz-gas[facturas]", "comparador-luz-gas", "mcp"]
+    }
+  }
+}
+```
+
+Y pregunta: *«Usa comparador-luz-gas con mi factura.pdf. ¿Qué tarifa me conviene?»*
+
+Para leer la factura hacen falta dos programas del sistema: `sudo apt install libzbar0
+poppler-utils`. Sin factura, basta con decirle tu código postal y tu consumo anual.
+
+### En la terminal
 
 ```bash
 uvx comparador-luz-gas --cp 28013 --consumo 2600 --texto --top 5
 ```
 
-O instalado: `pip install comparador-luz-gas`. Para leer el QR de un PDF o una imagen,
-`pip install "comparador-luz-gas[facturas]"` y `sudo apt install libzbar0 poppler-utils`.
+O instalado: `pip install comparador-luz-gas`, o `pip install "comparador-luz-gas[facturas]"`
+para leer también facturas en PDF o imagen.
 
 ## Ejemplo
 
@@ -93,21 +126,12 @@ r = comparar(desde_fichero("factura.pdf").consulta())  # todo desde el QR de la 
 
 ### Servidor MCP
 
-`comparador-luz-gas mcp` sirve el comparador por stdio, sin dependencias extra. Está en
-el [registro oficial de MCP](https://registry.modelcontextprotocol.io) como
-`io.github.nuncaeslupus/comparador-luz-gas`.
-
-```json
-{
-  "mcpServers": {
-    "comparador-luz-gas": { "command": "uvx", "args": ["comparador-luz-gas", "mcp"] }
-  }
-}
-```
-
-Para leer facturas del disco:
-`"args": ["--from", "comparador-luz-gas[facturas]", "comparador-luz-gas", "mcp"]`.
-También hay `Dockerfile` (`docker run -i --rm comparador-luz-gas`).
+`comparador-luz-gas mcp` sirve el comparador por stdio, con la configuración del
+[inicio rápido](#con-tu-ia). Está en el
+[registro oficial de MCP](https://registry.modelcontextprotocol.io) como
+`io.github.nuncaeslupus/comparador-luz-gas`. Si no vas a leer facturas del disco, no
+necesita dependencias extra: `"args": ["comparador-luz-gas", "mcp"]`. También hay
+`Dockerfile` (`docker run -i --rm comparador-luz-gas`).
 
 | herramienta | qué hace |
 |---|---|
@@ -153,8 +177,8 @@ stderr.
 |---|---|---|
 | [Comparador web de la CNMC](https://comparador.cnmc.gob.es/) | La misma fuente oficial, con formulario | Si comparas una sola vez a mano; aquí no hay interfaz gráfica |
 | Comparadores comerciales (Selectra, Kelisto, Rastreator...) | Interfaz amable y, según el caso, contratación | Si quieres contratar en el mismo sitio o ver ofertas que la CNMC no publica; su catálogo y su relación con las comercializadoras son distintos, y no se ha contrastado aquí |
-| Raspar la web o la API de la CNMC a mano | Control total | Si necesitas algo que este proyecto no expone; a cambio asumes los 83 parámetros y los cambios de formato |
-| **comparador-luz-gas** | Tres datos o el QR de la factura, JSON ordenado, análisis a varios años y aviso de comercializadoras ausentes | Si quieres automatizarlo o usarlo desde un agente de IA (CLI, Python o MCP) |
+| Raspar la web o la API de la CNMC a mano | Control total | Si necesitas algo que este proyecto no expone; a cambio mantienes tú la consulta y los cambios de formato |
+| **comparador-luz-gas** | Tu IA lee la factura, ordena las ofertas y explica cada una a varios años | Si quieres preguntárselo a tu IA, o automatizarlo (CLI, Python o MCP) |
 
 Solo cubre lo que la CNMC publica (ver [Limitaciones](#limitaciones)).
 

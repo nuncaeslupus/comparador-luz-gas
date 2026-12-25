@@ -1,4 +1,4 @@
-"""Compone la imagen de cabecera del README: 83 parámetros entran, 3 datos bastan.
+"""Compone la imagen de cabecera del README: tu factura, las ofertas y su explicación.
 
 No es código del paquete. Escribe docs/hero.svg y lo rasteriza a docs/hero.png con
 un Chromium headless (el README enseña el PNG: GitHub muestra los SVG con `<img>`,
@@ -149,14 +149,14 @@ def wordmark() -> list[str]:
         text(
             LOGO_X + 4,
             164,
-            "El comparador oficial de la CNMC, sin el formulario.",
+            "El comparador oficial de la CNMC, dentro de tu IA.",
             size=25,
             fill="#c9d4dd",
         ),
         text(
             LOGO_X + 4,
             192,
-            "Tres datos entran, JSON ordenado por precio sale. Para scripts y LLMs.",
+            "Dale tu factura y te dice qué tarifa de luz o de gas te conviene, y por qué.",
             size=15,
             fill=DIM,
         ),
@@ -166,7 +166,7 @@ def wordmark() -> list[str]:
 def title_block() -> list[str]:
     x, y, w, h = 842, 62, 376, 64
     half = w / 2 - 20
-    cells = [(0.0, "FUENTE", "API pública de la CNMC"), (half, "SALIDA", "JSON · CLI · Python")]
+    cells = [(0.0, "FUENTE", "CNMC, oficial"), (half, "USO", "IA · CLI · Python")]
     out = [
         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{GROUND}" stroke="{FRAME}" '
         f'stroke-width="1.2"/>',
@@ -197,21 +197,6 @@ def arrow(x1: float, x2: float, y: float) -> list[str]:
     ]
 
 
-def form() -> list[str]:
-    """The 83 parameters the CNMC endpoint asks for, as a wall of empty form fields."""
-    x, y, cols, fw, fh, gx, gy = 64, 270, 7, 30, 11, 5, 8.6
-    out = [caption(x, y - 14, "ANTES · 83 PARÁMETROS", DIM)]
-    for i in range(83):
-        cx = x + (i % cols) * (fw + gx)
-        cy = y + (i // cols) * (fh + gy)
-        width = fw if (i * 7) % 5 else fw * 0.6
-        out.append(
-            f'<rect x="{cx}" y="{cy}" width="{width}" height="{fh}" rx="2" fill="{PANEL}" '
-            f'stroke="{FRAME}" stroke-width="0.7"/>'
-        )
-    return out
-
-
 def qr(x: float, y: float, size: float) -> list[str]:
     """A QR-like glyph: three finder squares and a fixed scatter of modules."""
     n, out = 17, []
@@ -235,69 +220,77 @@ def qr(x: float, y: float, size: float) -> list[str]:
     return out
 
 
-INPUTS = [("código postal", "28013"), ("consumo luz", "2600 kWh/año"), ("potencia", "3,45 kW")]
-
-
-def inputs() -> list[str]:
-    x, y, w = 380, 270, 270
-    out = [caption(x, y - 14, "AHORA · 3 DATOS")]
-    for i, (label, value) in enumerate(INPUTS):
-        cy = y + i * 50
-        out += [
-            text(x, cy + 10, label, size=11, fill=DIM),
-            f'<rect x="{x}" y="{cy + 16}" width="{w}" height="26" rx="4" fill="{PANEL}" '
-            f'stroke="{AMBER}" stroke-width="1.2"/>',
-            text(x + 10, cy + 34, value, size=13, family=MONO),
-        ]
-    qy = y + 160
-    out += qr(x, qy, 62)
+def ask() -> list[str]:
+    """What the user does: ask, with the bill attached."""
+    x, y, w = 64, 270, 296
+    out = [
+        caption(x, y - 14, "1 · DALE TU FACTURA"),
+        f'<rect x="{x}" y="{y}" width="{w}" height="124" rx="16" fill="{PANEL}" '
+        f'stroke="{AMBER}" stroke-width="1.4"/>',
+        f'<rect x="{x + 16}" y="{y + 16}" width="148" height="34" rx="8" fill="{GROUND}" '
+        f'stroke="{FRAME}"/>',
+        text(x + 30, y + 38, "factura.pdf", size=14, weight=700, family=MONO, fill=AMBER),
+        text(x + 16, y + 80, "¿Qué tarifa de luz", size=20, weight=700),
+        text(x + 16, y + 106, "me conviene?", size=20, weight=700),
+    ]
+    out += qr(x, y + 148, 70)
     out += [
-        text(x + 76, qy + 26, "o el QR de tu factura,", size=13, fill=INK),
-        text(x + 76, qy + 45, "sin teclear nada", size=13, fill=DIM),
+        text(x + 86, y + 178, "Lee el QR de la factura.", size=14),
+        text(x + 86, y + 200, "Sin factura, basta tu código", size=13, fill=DIM),
+        text(x + 86, y + 217, "postal y tu consumo.", size=13, fill=DIM),
     ]
     return out
 
 
 #: Example offers: placeholder suppliers and illustrative yearly costs, cheapest first.
-OFFERS = [("Comercializadora A", 590), ("Comercializadora B", 612), ("Comercializadora C", 637)]
-OFFERS += [("Comercializadora D", 664), ("Comercializadora E", 701)]
+OFFERS = [("Compañía A", 590), ("Compañía B", 612), ("Compañía C", 637)]
+OFFERS += [("Compañía D", 664), ("Compañía E", 701)]
 
 
 def offers() -> list[str]:
-    x, y, w = 740, 270, 478
-    out = [caption(x, y - 14, "OFERTAS · DE MÁS BARATA A MÁS CARA")]
+    """Bars show what each offer costs over the cheapest, so their lengths differ honestly."""
+    x, y = 424, 270
+    out = [caption(x, y - 14, "2 · LAS OFERTAS DE HOY, POR PRECIO")]
     lo, hi = OFFERS[0][1], OFFERS[-1][1]
     for i, (name, euros) in enumerate(OFFERS):
-        cy = y + i * 34
-        bar = 90 + (euros - lo) / (hi - lo) * 110
-        colour = AMBER if i == 0 else "#2b4457"
+        cy = y + i * 44
+        extra = euros - lo
+        bar = extra / (hi - lo) * 96
         out += [
-            text(x, cy + 17, f"{i + 1}", size=12, fill=DIM, family=MONO),
-            text(x + 22, cy + 17, name, size=13, fill=INK if i == 0 else "#c9d4dd"),
-            f'<rect x="{x + 182}" y="{cy + 4}" width="{bar}" height="18" rx="3" fill="{colour}"/>',
-            text(
-                x + w,
-                cy + 17,
-                f"{euros} €/año",
-                size=12.5,
-                family=MONO,
-                anchor="end",
-                fill=INK if i == 0 else DIM,
-            ),
+            text(x, cy + 24, name, size=15, fill=INK if i == 0 else "#c9d4dd"),
+            text(x + 172, cy + 24, f"{euros} €", size=15, family=MONO, anchor="end"),
         ]
-    wy = y + 182
-    out += [
-        f'<rect x="{x}" y="{wy}" width="{w}" height="46" rx="5" fill="none" stroke="{AMBER}" '
-        f'stroke-width="1.2" stroke-dasharray="4 3"/>',
-        text(x + 14, wy + 19, "grandes_ausentes", size=12, weight=700, family=MONO, fill=AMBER),
-        text(
-            x + 14,
-            wy + 36,
-            "cada respuesta dice qué comercializadoras grandes faltan",
-            size=12,
-            fill="#c9d4dd",
-        ),
-    ]
+        if i == 0:
+            out.append(text(x + 192, cy + 24, "la más barata", size=15, weight=700, fill=AMBER))
+            continue
+        out += [
+            f'<rect x="{x + 192}" y="{cy + 8}" width="{bar:.1f}" height="22" rx="4" '
+            f'fill="{BLUE}"/>',
+            text(x + 200 + bar, cy + 24, f"+{extra} €", size=14, weight=700),
+        ]
+    return out
+
+
+#: What the analysis says about an offer, as in the README example.
+NOTES = [
+    ("Compañía B", "La más barata a 3 años.", "Solo para clientes nuevos."),
+    ("Compañía C", "Tiene permanencia.", "Si te vas antes, pagas penalización."),
+    ("Las que faltan", "Te avisa de qué compañías", "grandes no están en la CNMC."),
+]
+
+
+def notes() -> list[str]:
+    x, y, w = 846, 270, 372
+    out = [caption(x, y - 14, "3 · Y TE EXPLICA CADA UNA")]
+    for i, (name, one, two) in enumerate(NOTES):
+        cy = y + i * 78
+        out += [
+            f'<rect x="{x}" y="{cy}" width="{w}" height="66" rx="8" fill="{PANEL}" '
+            f'stroke="{FRAME}" stroke-width="0.8"/>',
+            text(x + 14, cy + 38, name, size=15, weight=700, fill=AMBER),
+            text(x + 134, cy + 28, one, size=13.5),
+            text(x + 134, cy + 48, two, size=13.5, fill="#c9d4dd"),
+        ]
     return out
 
 
@@ -305,9 +298,9 @@ def strip() -> list[str]:
     # Clear of the claude-arsenal badge on the frame's bottom edge.
     x, y = 64, 544
     items = [
-        ("sin autenticación", "la misma API pública que usa la web"),
+        ("datos oficiales", "lo que publica hoy la CNMC"),
         ("luz, gas o ambas", "con o sin permanencia"),
-        ("una petición", "lo que tarde la CNMC, nada más"),
+        ("MCP, CLI o Python", "para cualquier agente de IA"),
     ]
     out, w, gap = [], 372, 13
     for i, (name, sub) in enumerate(items):
@@ -367,9 +360,9 @@ def powered_by() -> list[str]:
 
 
 def svg() -> str:
-    parts = sheet() + logo() + wordmark() + title_block() + form() + inputs() + offers() + strip()
+    parts = sheet() + logo() + wordmark() + title_block() + ask() + offers() + notes() + strip()
     parts += powered_by()
-    parts += arrow(320, 368, 345) + arrow(670, 728, 345)
+    parts += arrow(372, 412, 332) + arrow(788, 834, 332)
     body = "\n  ".join(parts)
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '

@@ -1,10 +1,11 @@
 # comparador-luz-gas
 
 > The official Spanish electricity and gas tariff comparator of the CNMC
-> (comparador.cnmc.gob.es) as a Python library, a CLI and an MCP server. Its
-> public API needs 83 parameters per query; this reduces them to three (postcode,
-> consumption, contracted power) or to the QR code printed on a bill, and returns
-> the offers as JSON sorted by price, with a multi-year cost analysis.
+> (comparador.cnmc.gob.es) inside your AI: an MCP server, a CLI and a Python
+> library. Give it a bill (it reads the printed QR code), or a postcode and a yearly
+> consumption, and it returns today's offers as JSON sorted by price, with what an
+> assistant needs to explain each one: multi-year cost, lock-in and its penalty,
+> new-customer-only offers, and which large suppliers are missing.
 
 The README and the tool output are in Spanish; the code and this file are not.
 
