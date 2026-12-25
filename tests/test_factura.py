@@ -4,7 +4,14 @@ from pathlib import Path
 
 import pytest
 
-from comparador_luz_gas.factura import SinQR, anualizar, desde_fichero, desde_qr
+from comparador_luz_gas.factura import (
+    Factura,
+    SinQR,
+    anualizar,
+    avisos_anualizar,
+    desde_fichero,
+    desde_qr,
+)
 
 # Inventado: mismos campos que uno real, con CUPS y CP de ejemplo. Las facturas
 # de verdad viven en data/facturas/, que está en .gitignore.
@@ -101,3 +108,49 @@ def test_anualizar_sin_dias_facturados_avisa() -> None:
     f = desde_qr(QR.replace("iniF=2026-07-14", "iniF=2026-08-16"))
     with pytest.raises(ValueError, match="ningún día"):
         anualizar([f])
+
+
+def _periodo(ini: str, fin: str, cups: str = "ES0000000000000000XX") -> Factura:
+    return desde_qr(
+        QR.replace("iniF=2026-07-14", f"iniF={ini}")
+        .replace("finF=2026-08-16", f"finF={fin}")
+        .replace("cups=ES0000000000000000XX", f"cups={cups}")
+    )
+
+
+def test_anualizar_rechaza_lo_que_contaria_dos_veces() -> None:
+    julio, agosto = _periodo("2026-07-01", "2026-08-01"), _periodo("2026-08-01", "2026-09-01")
+    assert anualizar([agosto, julio])[0] == pytest.approx(2 * 145.74 * 365 / 62, abs=0.02)
+    with pytest.raises(ValueError, match="repetida"):
+        anualizar([julio, julio])
+    with pytest.raises(ValueError, match="solapan"):
+        anualizar([julio, _periodo("2026-07-15", "2026-08-15")])
+    with pytest.raises(ValueError, match="CUPS"):
+        anualizar([julio, _periodo("2026-08-01", "2026-09-01", cups="ES1")])
+    with pytest.raises(ValueError, match="fechas"):
+        anualizar([_periodo("", "2026-08-01")])
+
+
+def test_avisos_de_anualizar_por_pocos_dias_y_por_huecos() -> None:
+    a, b = _periodo("2026-05-01", "2026-05-31"), _periodo("2026-06-01", "2026-07-01")
+    c = _periodo("2026-09-01", "2026-10-01")
+    assert avisos_anualizar([a, b]) == []
+    assert "30 días" in avisos_anualizar([a])[0]
+    assert "2026-07-01 → 2026-09-01" in avisos_anualizar([a, b, c])[0]
+
+
+def test_los_numeros_del_qr_admiten_coma_y_no_admiten_basura() -> None:
+    assert desde_qr(QR.replace("pP1=4.6", "pP1=4,6")).potencia_p1 == 4.6
+    for malo in ("nan", "inf", "1e999", "mucho"):
+        with pytest.raises(SinQR, match="caP1"):
+            desde_qr(QR.replace("caP1=740", f"caP1={malo}"))
+    # Los que solo informan no impiden usar el resto.
+    assert desde_qr(QR.replace("imp=72.5", "imp=nan")).importe == 0
+
+
+def test_el_resumen_no_lleva_el_cups_entero_ni_repite_el_qr() -> None:
+    f = desde_qr(QR)
+    r = f.resumen()
+    assert r["cups"] == "****************00XX"
+    assert not {"url_qr", "crudo"} & r.keys()
+    assert f.cups not in str(r)

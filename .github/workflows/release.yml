@@ -26,6 +26,9 @@ jobs:
   guard:
     name: Decide whether to release
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
     outputs:
       should_release: ${{ steps.check.outputs.should_release }}
       version: ${{ steps.check.outputs.version }}
@@ -44,11 +47,34 @@ jobs:
             echo "should_release=true" >> "$GITHUB_OUTPUT"
           fi
 
-  build:
-    name: Build distributions
+  # Aparte de `build`: el código de las dependencias de desarrollo no se ejecuta en
+  # el job que puede firmar la procedencia.
+  test:
+    name: Lint and test
     needs: guard
     if: needs.guard.outputs.should_release == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      # Un espejo de apt colgado no debe parar el job: corta a los 20 s y reintenta.
+      - run: |
+          printf 'Acquire::Retries "3";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n' | sudo tee /etc/apt/apt.conf.d/99reintentos
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends libzbar0 poppler-utils
+        timeout-minutes: 4
+      - run: make sync
+      - run: make lint
+      - run: make test
+
+  build:
+    name: Build distributions
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
       # Procedencia (SLSA) de las distribuciones construidas.
@@ -57,9 +83,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-      - run: make sync
-      - run: make lint
-      - run: make test
       - name: Build wheel and sdist
         run: uv build
       - name: Attest build provenance
@@ -78,6 +101,7 @@ jobs:
     needs: [guard, build]
     runs-on: ubuntu-latest
     environment: pypi
+    timeout-minutes: 10
     permissions:
       # Trusted publishing (OIDC): PyPI confía en este workflow, no en un token.
       id-token: write
@@ -87,11 +111,16 @@ jobs:
           name: dist
           path: dist/
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          # Si PyPI publicó pero falló crear la etiqueta, el siguiente push reintenta
+          # esta versión: que llegue hasta la etiqueta en vez de fallar aquí.
+          skip-existing: true
 
   publish-mcp-registry:
     name: Publish to the MCP Registry
     needs: publish-pypi
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       # El registro verifica io.github.nuncaeslupus/* con el OIDC de GitHub Actions,
       # y el paquete por la línea `mcp-name:` del README publicado en PyPI.
@@ -116,6 +145,7 @@ jobs:
     name: Tag and create GitHub release
     needs: [guard, publish-pypi]
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       actions: write # start demo.yml after the release
       contents: write
@@ -125,6 +155,29 @@ jobs:
         with:
           name: dist
           path: dist/
+      # Con `skip-existing`, un reintento desde otro commit no sube nada: sin esto se
+      # etiquetaría código distinto del que sirve PyPI. Si salta, sube la versión.
+      - name: Check that PyPI serves these exact files
+        env:
+          VER: ${{ needs.guard.outputs.version }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, sys, time, urllib.request
+          url = f"https://pypi.org/pypi/comparador-luz-gas/{os.environ['VER']}/json"
+          dist = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in pathlib.Path("dist").iterdir()}
+          pypi = {}
+          for _ in range(10):  # PyPI tarda un poco en mostrar lo recién subido
+              try:
+                  with urllib.request.urlopen(url, timeout=30) as r:
+                      pypi = {f["filename"]: f["digests"]["sha256"] for f in json.load(r)["urls"]}
+              except OSError as e:
+                  print(e)
+              if dist.keys() <= pypi.keys():
+                  break
+              time.sleep(15)
+          if any(pypi.get(n) != h for n, h in dist.items()):
+              sys.exit(f"PyPI no sirve estos ficheros.\ndist: {dist}\npypi: {pypi}")
+          PY
       - name: Create the tag and the release
         env:
           GH_TOKEN: ${{ github.token }}

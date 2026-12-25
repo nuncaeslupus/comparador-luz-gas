@@ -4,6 +4,7 @@ title: "El modo mensual con gas o ambas no se puede usar desde el CLI ni el MCP"
 label: "mensual con gas"
 priority: 10
 tags: [BACKEND]
+status: merged
 ---
 
 **Importancia: baja.** Confirmado.

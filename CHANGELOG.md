@@ -10,9 +10,36 @@ publicación de las releases de GitHub.
   distribuciones, acciones fijadas a SHA, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`,
   `SECURITY.md`, `CITATION.cff` y `context7.json`.
 - Reglas de seguridad de ruff (`S`) y test de fuzzing de `desde_qr`.
+- Varias facturas a la vez (`--factura`/`--qr` repetidos, `qrs` en el MCP): anualiza su
+  consumo, y rechaza las repetidas, solapadas o de distinto CUPS (#86).
+- `--sin-servicios`, `--sin-revision`, `--max-ofertas` y `--consumo-factura-gas`, también en
+  el MCP (#79, #83).
+- `regulada` (PVPC o TUR) y `detalle_servicios` en cada oferta; `tarifa_regulada` en el
+  análisis (#77, #78).
+- Aviso cuando la factura tiene dos potencias distintas (#72).
+- Canario semanal contra la API real de la CNMC (#84).
+
+### Cambiado
+- La comparación ya no incluye `crudo` ni `url_qr` de la factura, y enmascara el CUPS.
+  Completos en `--solo-datos` y `leer_factura_*` (#82).
+- Los errores del CLI son una línea JSON en stderr, con código 1 o 2 (#73).
+- `rotar_nuevo_cliente` busca el plan más barato entre todas las ofertas y dice si no
+  conviene (#76).
+- El MCP valida los argumentos contra su esquema (#75) y solo anuncia `leer_factura_archivo`
+  si puede funcionar (#81).
+- `Consulta` rechaza datos imposibles: código postal, consumos, potencia y franjas que no
+  suman el total (#74).
+- Topes de tamaño, páginas y tiempo al leer facturas del disco (#80).
 
 ### Corregido
 - `desde_qr` lanza `SinQR` (no `ValueError`) ante una URL mal formada como `http://[`.
+- Un PDF cuyo QR no se leía a la primera acababa en `CalledProcessError`; ahora llega a las
+  pasadas ampliadas o da `SinQR` (#70).
+- Los errores HTTP de la CNMC llevan su motivo, y una respuesta con otra forma da
+  `RespuestaInesperada` (#73).
+- El redondeo del modo factura ya no puede dar un consumo de valle negativo (#74).
+- En gas, el análisis no habla de franjas horarias ni del PVPC (#77).
+- EDP ya no figura como «grande ausente»: no vende a hogares (#78).
 
 ## [0.2.6] - 2026-11-26
 

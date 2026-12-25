@@ -4,6 +4,7 @@ title: "Canario semanal contra la API real de la CNMC"
 label: "canario de la API"
 priority: 10
 tags: [INFRA]
+status: merged
 ---
 
 **Idea.** Importancia: media a la larga.

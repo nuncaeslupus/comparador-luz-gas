@@ -4,6 +4,7 @@ title: "La estrategia de rotaci\u00f3n del an\u00e1lisis no es la mejor rotaci\u
 label: "rotaci\u00f3n mal calculada"
 priority: 5
 tags: [BACKEND]
+status: merged
 ---
 
 **Importancia: media.** El número se presenta como «lo que cuesta rotar».

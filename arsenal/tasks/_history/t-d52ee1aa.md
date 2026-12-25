@@ -4,6 +4,7 @@ title: "El MCP anuncia leer_factura_archivo aunque no pueda funcionar"
 label: "tool sin extra instalado"
 priority: 10
 tags: [BACKEND]
+status: merged
 ---
 
 **Importancia: baja.**

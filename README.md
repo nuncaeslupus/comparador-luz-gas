@@ -106,7 +106,8 @@ Sin `--texto` imprime JSON con las claves `modo`, `importes`, `consulta`, `cober
 {"comercializadora": "Comercializadora de referencia", "oferta": "PVPC Histórico 19/10/2025 - 19/10/2026",
  "importe_primer_anio": 653.02, "importe_segundo_anio": 0.0, "permanencia": false,
  "servicios_adicionales": false, "verde": false, "validez": "Válida para consumidores con derecho a PVPC",
- "precio_unico": false, "id_oferta": 180, "penalizacion_estimada": 0, "solo_nuevos_clientes": false}
+ "precio_unico": false, "id_oferta": 180, "penalizacion_estimada": 0, "solo_nuevos_clientes": false,
+ "regulada": "PVPC", "detalle_servicios": null}
 ```
 
 Desde Python:
@@ -135,9 +136,9 @@ necesita dependencias extra: `"args": ["comparador-luz-gas", "mcp"]`. También h
 
 | herramienta | qué hace |
 |---|---|
-| `comparar_ofertas` | ofertas + análisis a largo plazo, como el JSON del CLI. Basta `qr`, o `cp` + `consumo` (luz); para gas, `suministro: "gas"` con `cp` + `consumo_gas`; para ambas, `suministro: "ambas"` con `cp`, `consumo` y `consumo_gas`; `max_ofertas` (20 por defecto) recorta la lista |
+| `comparar_ofertas` | ofertas + análisis a largo plazo, como el JSON del CLI. Basta `qr`, o `cp` + `consumo` (luz); para gas, `suministro: "gas"` con `cp` + `consumo_gas`; para ambas, `suministro: "ambas"` con `cp`, `consumo` y `consumo_gas`; con varias facturas, `qrs`; `max_ofertas` (20 por defecto) recorta la lista |
 | `leer_factura_qr` | los datos del QR de una factura, sin consultar la CNMC |
-| `leer_factura_archivo` | lee el QR de un PDF o imagen del disco (necesita el extra `facturas`) |
+| `leer_factura_archivo` | lee el QR de un PDF o imagen del disco. Solo aparece si están el extra `facturas`, `libzbar0` y `poppler-utils`: arranca el servidor con `uvx --from "comparador-luz-gas[facturas]" comparador-luz-gas mcp`, como en el inicio rápido |
 
 Los errores vuelven como `{"ok": false, "error": "ArgumentoInvalido", "message": "..."}`.
 
@@ -145,8 +146,15 @@ Los errores vuelven como `{"ok": false, "error": "ArgumentoInvalido", "message":
 
 Un agente sin MCP puede llamar al CLI: por defecto escribe JSON en stdout. `modo` e
 `importes` dicen si los importes son anuales o de un periodo de factura, para que no se
-confunda un mes con un año. Un argumento inválido sale con código 2 y el mensaje en
-stderr.
+confunda un mes con un año.
+
+Los errores salen en stderr como una línea JSON con la misma forma que en el MCP
+(`{"ok": false, "error": ..., "message": ...}`) y stdout queda vacío. Códigos de salida:
+`0` bien, `1` fallo al leer la factura o al consultar la CNMC, `2` argumentos que no valen.
+
+Con `--factura` o `--qr`, la comparación lleva los datos de la factura con el CUPS
+enmascarado (solo los cuatro últimos caracteres). Completos, con `--solo-datos` o las
+herramientas `leer_factura_*`.
 
 ## Cómo funciona
 
@@ -165,11 +173,14 @@ stderr.
   (`primer_anio + (N-1) × siguientes`), porque el primer puesto suele ganarlo un
   descuento de bienvenida que se cobra una vez. Separa precio único frente a
   discriminación horaria, señala las ofertas solo para nuevos clientes, la permanencia y
-  su penalización, y el PVPC frente a la mejor fija.
+  su penalización, y la tarifa regulada (PVPC o TUR) frente a la mejor fija.
+  `rotar_nuevo_cliente` calcula si compensa cambiar de compañía cada año, y cuántas veces.
 - **Cobertura.** Cada respuesta lista las comercializadoras presentes y las grandes que
   faltan (`cobertura.grandes_ausentes`).
 - **Anualizar.** `anualizar(facturas)` extrapola el consumo de varias facturas recientes
-  en vez de usar los 12 meses rodantes del QR.
+  en vez de usar los 12 meses rodantes del QR. Rechaza facturas repetidas, solapadas o de
+  distinto CUPS, y la salida avisa si cubren menos de 60 días o dejan huecos. En el CLI,
+  repite `--factura` o `--qr`; en el MCP, `qrs`.
 
 ## Por qué esto y no otra cosa
 
@@ -194,10 +205,16 @@ comparador-luz-gas --factura factura.pdf --texto                  # compara con 
 comparador-luz-gas --factura factura.pdf --mensual --texto        # coste de ese periodo
 comparador-luz-gas --qr 'https://comparador.cnmc.gob.es/comparador/QRE?cp=...'
 comparador-luz-gas --factura factura.pdf --solo-datos             # solo lee el QR
+comparador-luz-gas --factura julio.pdf --factura agosto.pdf       # anualiza esas facturas
 ```
 
 Otras opciones: `--potencia` (kW, 3,45 por defecto), `--empresa` (suministro que no es
-vivienda). `comparador-luz-gas --help` las lista todas.
+vivienda), `--sin-servicios` y `--sin-revision` (excluir ofertas con servicios adicionales o
+con revisión de precios), `--max-ofertas` (recorta el JSON), `--consumo-factura-gas` (con
+`--mensual` y gas: el QR es solo de luz). `comparador-luz-gas --help` las lista todas.
+
+Con `--franjas` y sin `--consumo`, el total es la suma de las tres; si das los dos, tienen que
+cuadrar.
 
 Campos de `Consulta`: `codigo_postal` (obligatorio), `consumo_anual_luz`,
 `consumo_anual_gas`, `potencia` (3.45), `suministro` (`"luz"`, `"gas"`, `"ambas"`),
@@ -221,6 +238,9 @@ Campos de `Consulta`: `codigo_postal` (obligatorio), `consumo_anual_luz`,
   discriminación horaria anterior, usa solo facturas posteriores a esa fecha.
 - **Sin histórico.** El catálogo no lleva fechas de alta ni caducidad, y la CNMC no
   publica el histórico, así que no se puede decir en qué mes conviene cambiar.
+- **Dos potencias distintas.** Si la factura tiene una en punta y otra en valle, se compara
+  con la mayor en las dos y la salida lo avisa.
+- **Leer facturas del disco** tiene topes: 50 MB, 20 páginas, 120 Mpx y 3 minutos.
 - **QR escaneado:** 400 dpi aguanta JPEG, giro y desenfoque; 300 dpi va bien salvo
   desenfoque; 200 dpi solo si está limpio; 150 dpi no se lee.
 
