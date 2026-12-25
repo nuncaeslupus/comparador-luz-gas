@@ -3,7 +3,7 @@
 El comparador ordena por `importe_primer_anio`, y ese puesto lo gana casi
 siempre una oferta de bienvenida: un descuento que solo se cobra una vez. Aquí
 se calcula el coste a varios años y se comparan las dos estrategias que tienen
-sentido — quedarse con la misma oferta, o ir rotando ofertas de nuevo cliente.
+sentido — quedarse con la misma oferta, o cambiar de compañía cada año.
 
 Son cuentas sobre los números que ya da la CNMC. No hay modelo de precios ni
 predicción: lo que el catálogo no trae, aquí no se inventa. En concreto **el
@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from .cnmc import Oferta, Resultado
+from .cnmc import ArgumentoInvalido, Oferta, Resultado
 
 _SIN_DATOS = "Sin ofertas con coste a partir del segundo año: no hay nada que proyectar."
 
@@ -25,19 +25,80 @@ def coste(o: Oferta, anios: int) -> float:
     return o.importe_primer_anio + (anios - 1) * o.importe_segundo_anio
 
 
-def _rotacion(ofertas: list[Oferta], anios: int) -> list[Oferta]:
-    """Las mejores ofertas de nuevo cliente, una por comercializadora y de barata a cara.
+def _rotacion(ofertas: list[Oferta], anios: int) -> tuple[list[Oferta], Oferta]:
+    """El plan más barato: (ofertas de un solo año, oferta en la que quedarse el resto).
 
-    Rotar consiste en ser cliente nuevo cada año, así que una comercializadora
-    solo sirve una vez: la lista se acaba y con ella la estrategia.
+    Cualquier oferta se puede contratar siendo cliente nuevo, pero de cada
+    comercializadora solo se es cliente nuevo una vez. Por eso se rota por los
+    mejores primeros años, uno por comercializadora, y se acaba en una oferta que
+    se mantiene los años que queden. Se prueban todas las ofertas finales con
+    todos los números de cambios; si rotar no gana, el plan es no rotar.
     """
     mejor: dict[str, Oferta] = {}
     for o in ofertas:
-        if o.solo_nuevos_clientes:
-            m = mejor.get(o.comercializadora)
-            if m is None or o.importe_primer_anio < m.importe_primer_anio:
-                mejor[o.comercializadora] = o
-    return sorted(mejor.values(), key=lambda o: o.importe_primer_anio)[:anios]
+        m = mejor.get(o.comercializadora)
+        if m is None or o.importe_primer_anio < m.importe_primer_anio:
+            mejor[o.comercializadora] = o
+    baratas = sorted(mejor.values(), key=lambda o: o.importe_primer_anio)
+
+    final = min(ofertas, key=lambda o: coste(o, anios))
+    plan, total = 0, coste(final, anios)
+    # A igual coste se prefiere acabar en la que sale más barata los años siguientes.
+    for candidata in sorted(ofertas, key=lambda o: o.importe_segundo_anio):
+        acumulado = 0.0
+        otras = [o for o in baratas if o.comercializadora != candidata.comercializadora]
+        for n, o in enumerate(otras[: anios - 1], start=1):
+            acumulado += o.importe_primer_anio
+            # Menos de un céntimo no justifica un cambio más.
+            if acumulado + coste(candidata, anios - n) < total - 0.01:
+                plan, final = n, candidata
+                total = acumulado + coste(candidata, anios - n)
+    otras = [o for o in baratas if o.comercializadora != final.comercializadora]
+    return otras[:plan], final
+
+
+def _rotar(fijas: list[Oferta], quedarse: Oferta, anios: int) -> dict[str, Any]:
+    rota, final = _rotacion(fijas, anios)
+    quedan = anios - len(rota)
+    total = sum(o.importe_primer_anio for o in rota) + coste(final, quedan)
+    ahorro = round(coste(quedarse, anios) - total, 2)
+    con_permanencia = [o for o in rota if o.permanencia]
+    nota = (
+        f"Cambiar de compañía {len(rota)} {'vez' if len(rota) == 1 else 'veces'} ahorra "
+        f"{ahorro:.2f} € en {anios} años frente a quedarse en la mejor. Son los precios de hoy: "
+        "nadie garantiza que esas ofertas sigan el año que viene."
+        if rota
+        else "Con estas ofertas, cambiar de compañía cada año no sale más barato que quedarse."
+    )
+    if con_permanencia:
+        nota += " Con permanencia, que hay que cumplir antes de irse: " + ", ".join(
+            f"{o.comercializadora} «{o.oferta}»"
+            + (f" (hasta {o.penalizacion_estimada:.2f} €)" if o.penalizacion_estimada else "")
+            for o in con_permanencia
+        )
+        nota += ". Esa penalización no está sumada."
+    return {
+        "conviene": bool(rota),
+        "coste_total": round(total, 2),
+        "ahorro_frente_a_quedarse": ahorro,
+        "anios_cubiertos": len(rota),
+        "cambios": [
+            {
+                "comercializadora": o.comercializadora,
+                "oferta": o.oferta,
+                "primer_anio": o.importe_primer_anio,
+                "permanencia": o.permanencia,
+                "penalizacion_estimada": o.penalizacion_estimada,
+            }
+            for o in rota
+        ],
+        "despues": {
+            "comercializadora": final.comercializadora,
+            "oferta": final.oferta,
+            "anios": quedan,
+        },
+        "nota": nota,
+    }
 
 
 def _resumen(o: Oferta, anios: int) -> dict[str, Any]:
@@ -76,29 +137,34 @@ def _opcion(pool: list[Oferta], anios: int) -> dict[str, Any] | None:
 
 def interpretar(r: Resultado, anios: int = 3) -> dict[str, Any]:
     """Valoración textual y numérica del resultado, sin LLM y sin datos de fuera."""
+    if anios < 1:
+        raise ArgumentoInvalido("anios tiene que ser 1 o más")
     if r.modo == "factura":
         return {
             "nota": "En modo factura los importes son de un periodo, no de un año: "
             "la proyección a varios años no aplica. Repite la consulta en modo anual."
         }
-    fijas = [o for o in r.ofertas if o.importe_segundo_anio > 0]
+    solo_gas = r.consulta.get("suministro") == "gas"
+    fijas = [o for o in r.ofertas if o.importe_segundo_anio > 0 and not o.regulada]
     if not fijas:
         return {"nota": _SIN_DATOS}
 
     largo = sorted(fijas, key=lambda o: coste(o, anios))
     quedarse = largo[0]
     primer = min(fijas, key=lambda o: o.importe_primer_anio)
-    pvpc = next((o for o in r.ofertas if o.importe_segundo_anio <= 0), None)
+    regulada = min(
+        (o for o in r.ofertas if o.regulada), key=lambda o: o.importe_primer_anio, default=None
+    )
 
     # La pregunta que decide la mitad del resultado: precio plano o por tramos.
-    plana = _opcion([o for o in fijas if o.precio_unico], anios)
-    horaria = _opcion([o for o in fijas if not o.precio_unico], anios)
-
-    rota = _rotacion(fijas, anios)
-    # Los años que la rotación no cubre se pagan a precio estable: quedarse es lo
-    # que queda cuando ya has sido cliente nuevo de todas las que lo ofrecen.
-    resto = anios - len(rota)
-    coste_rotar = sum(o.importe_primer_anio for o in rota) + resto * quedarse.importe_segundo_anio
+    # El gas no tiene franjas horarias, así que ahí no hay pregunta.
+    plana = None if solo_gas else _opcion([o for o in fijas if o.precio_unico], anios)
+    horaria = None if solo_gas else _opcion([o for o in fijas if not o.precio_unico], anios)
+    pregunta = (
+        "En gas no hay precios por horas: no hay nada que elegir entre precio plano y tramos."
+        if solo_gas
+        else _pregunta(plana, horaria)
+    )
 
     avisos = []
     if quedarse.solo_nuevos_clientes:
@@ -120,11 +186,12 @@ def interpretar(r: Resultado, anios: int = 3) -> dict[str, Any]:
             f"después: a {anios} años son {coste(primer, anios):.2f} €, "
             f"{coste(primer, anios) - coste(quedarse, anios):.2f} € más que quedarse con la mejor."
         )
-    avisos.append(
-        "Las ofertas con discriminación horaria están valoradas con TU reparto punta/llano/valle "
-        "actual. Si piensas mover consumo al valle, vuelve a consultar con el reparto que "
-        "esperas tener: es lo único que cambia su posición."
-    )
+    if not solo_gas:
+        avisos.append(
+            "Las ofertas con discriminación horaria están valoradas con TU reparto "
+            "punta/llano/valle actual. Si piensas mover consumo al valle, vuelve a consultar con "
+            "el reparto que esperas tener: es lo único que cambia su posición."
+        )
     if quedarse.permanencia:
         avisos.append(
             f"La mejor a {anios} años tiene permanencia"
@@ -136,17 +203,21 @@ def interpretar(r: Resultado, anios: int = 3) -> dict[str, Any]:
         )
     if quedarse.servicios_adicionales:
         avisos.append(
-            "La mejor a largo plazo incluye servicios adicionales; comprueba si los usas."
+            "La mejor a largo plazo incluye servicios adicionales"
+            + (f" ({quedarse.detalle_servicios})" if quedarse.detalle_servicios else "")
+            + "; comprueba si los usas."
         )
-    if pvpc:
-        dif = pvpc.importe_primer_anio - quedarse.importe_segundo_anio
+    if regulada:
+        dif = regulada.importe_primer_anio - quedarse.importe_segundo_anio
+        nombre, o = ("La TUR", "a") if regulada.regulada == "TUR" else ("El PVPC", "o")
         avisos.append(
-            f"El PVPC sale {abs(dif):.2f} € {'más caro' if dif > 0 else 'más barato'} al año que "
-            f"la mejor fija ({pvpc.importe_primer_anio:.2f} € frente a "
-            f"{quedarse.importe_segundo_anio:.2f} €), pero es variable: ese número es lo que "
-            f"habría costado el último año, no lo que costará el siguiente."
+            f"{nombre} (tarifa regulada) sale {abs(dif):.2f} € "
+            f"{'más car' if dif > 0 else 'más barat'}{o} al año que la mejor fija "
+            f"({regulada.importe_primer_anio:.2f} € frente a "
+            f"{quedarse.importe_segundo_anio:.2f} €), pero su precio cambia: ese número es una "
+            f"estimación con precios pasados o de hoy, no lo que costará el siguiente."
         )
-    con_perm = [o for o in fijas if o.permanencia]
+    con_perm = [o for o in r.ofertas if o.permanencia]
     if con_perm:
         penas = [o.penalizacion_estimada for o in con_perm if o.penalizacion_estimada]
         avisos.append(
@@ -161,21 +232,27 @@ def interpretar(r: Resultado, anios: int = 3) -> dict[str, Any]:
 
     return {
         "horizonte_anios": anios,
-        "pregunta": _pregunta(plana, horaria),
+        "pregunta": pregunta,
         "opciones": {"todas_las_horas_igual": plana, "con_discriminacion_horaria": horaria},
         "mejor_a_largo_plazo": _resumen(quedarse, anios),
         "ranking_a_largo_plazo": [_resumen(o, anios) for o in largo[:5]],
-        "rotar_nuevo_cliente": {
-            "coste_total": round(coste_rotar, 2),
-            "ahorro_frente_a_quedarse": round(coste(quedarse, anios) - coste_rotar, 2),
-            "anios_cubiertos": len(rota),
-            "cambios": [{"comercializadora": o.comercializadora, "oferta": o.oferta} for o in rota],
-        },
+        "tarifa_regulada": (
+            {
+                "tipo": regulada.regulada,
+                "oferta": regulada.oferta,
+                "importe_anual": regulada.importe_primer_anio,
+            }
+            if regulada
+            else None
+        ),
+        "rotar_nuevo_cliente": _rotar(fijas, quedarse, anios),
         "avisos": avisos,
         "resumen": (
-            f"A {anios} años, lo más barato es {quedarse.comercializadora} «{quedarse.oferta}»: "
+            f"A {anios} años, lo más barato "
+            f"{'sin contar la tarifa regulada ' if regulada else ''}es "
+            f"{quedarse.comercializadora} «{quedarse.oferta}»: "
             f"{coste(quedarse, anios):.2f} € ({quedarse.importe_segundo_anio:.2f} €/año en "
-            f"régimen). {_pregunta(plana, horaria)}"
+            f"régimen). {pregunta}"
         ),
     }
 

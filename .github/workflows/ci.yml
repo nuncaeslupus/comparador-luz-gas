@@ -4,15 +4,39 @@ on:
   pull_request:
 permissions: {}
 
+# Un push nuevo a un PR cancela la ejecución anterior; en main se dejan acabar.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  test:
+  python:
     permissions:
       contents: read
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13"]
+    env:
+      UV_PYTHON: ${{ matrix.python }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with: {enable-cache: true}
+      - run: sudo apt-get update -q && sudo apt-get install -y -q libzbar0 poppler-utils
       - run: make sync
       - run: make lint
       - run: make test
+
+  # El nombre `test` es el check obligatorio de la protección de `main`: resume la matriz.
+  test:
+    needs: python
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          RESULTADO: ${{ needs.python.result }}
+        run: test "$RESULTADO" = success

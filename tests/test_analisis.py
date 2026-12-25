@@ -1,5 +1,11 @@
+import itertools
+import math
+import random
+
+import pytest
+
 from comparador_luz_gas.analisis import coste, interpretar
-from comparador_luz_gas.cnmc import Consulta, Oferta, Resultado
+from comparador_luz_gas.cnmc import ArgumentoInvalido, Consulta, Oferta, Resultado
 
 
 def _o(com: str, primer: float, segundo: float, **kw: object) -> Oferta:
@@ -51,7 +57,7 @@ def test_la_rotacion_gasta_una_comercializadora_por_anio() -> None:
 
 def test_el_pvpc_no_entra_en_la_proyeccion() -> None:
     # La CNMC le pone importe del segundo año a cero; proyectarlo daría 0 €.
-    a = interpretar(_resultado(_o("PVPC", 50, 0), _o("Sosa", 200, 200)), anios=3)
+    a = interpretar(_resultado(_o("PVPC", 50, 0, regulada="PVPC"), _o("Sosa", 200, 200)), anios=3)
 
     assert a["mejor_a_largo_plazo"]["comercializadora"] == "Sosa"
     assert any("más barato" in x for x in a["avisos"])
@@ -103,3 +109,86 @@ def test_sin_restriccion_es_none_cuando_la_mejor_ya_es_para_todos() -> None:
         ]
         is None
     )
+
+
+def test_se_rota_solo_los_anios_en_que_sale_a_cuenta() -> None:
+    # El caso de la issue #76: la mejor no está marcada como «nuevos clientes».
+    r = _resultado(
+        _o("A", 500, 900, solo_nuevos_clientes=True),
+        _o("B", 700, 950, solo_nuevos_clientes=True),
+        _o("C", 900, 990, solo_nuevos_clientes=True),
+        _o("D", 560, 560),
+        _o("E", 300, 800),
+    )
+    rot = interpretar(r, anios=3)["rotar_nuevo_cliente"]
+    assert rot["coste_total"] == 300 + 500 + 560
+    assert rot["ahorro_frente_a_quedarse"] == 1680 - 1360
+    assert [c["comercializadora"] for c in rot["cambios"]] == ["E", "A"]
+    assert rot["despues"] == {"comercializadora": "D", "oferta": "tarifa de D", "anios": 1}
+
+
+def test_si_rotar_no_gana_se_dice_y_no_hay_ahorro_negativo() -> None:
+    r = _resultado(_o("A", 500, 900, solo_nuevos_clientes=True), _o("Sosa", 200, 200))
+    rot = interpretar(r, anios=3)["rotar_nuevo_cliente"]
+    assert rot["conviene"] is False
+    assert rot["cambios"] == []
+    assert rot["ahorro_frente_a_quedarse"] == 0
+    assert "no sale más barato" in rot["nota"]
+
+
+def test_la_rotacion_es_la_optima_frente_a_fuerza_bruta() -> None:
+    rnd = random.Random(76)
+    for _ in range(60):
+        ofertas = [
+            _o(rnd.choice("ABCD"), rnd.randint(100, 900), rnd.randint(100, 900))
+            for _ in range(rnd.randint(1, 5))
+        ]
+        anios = rnd.randint(1, 4)
+        # Cada año se tiene una oferta; repetirla el año siguiente cuesta el precio
+        # estable, y a una comercializadora solo se entra una vez.
+        mejor = math.inf
+        for plan in itertools.product(range(len(ofertas)), repeat=anios):
+            tramos = [i for i, _ in itertools.groupby(plan)]
+            entradas = [ofertas[i].comercializadora for i in tramos]
+            if len(set(entradas)) < len(entradas):
+                continue
+            total = sum(ofertas[i].importe_primer_anio for i in tramos)
+            total += sum(
+                ofertas[b].importe_segundo_anio for a, b in itertools.pairwise(plan) if a == b
+            )
+            mejor = min(mejor, total)
+        assert interpretar(_resultado(*ofertas), anios)["rotar_nuevo_cliente"][
+            "coste_total"
+        ] == pytest.approx(mejor)
+
+
+def test_la_permanencia_de_una_oferta_de_paso_se_avisa() -> None:
+    r = _resultado(
+        _o("A", 100, 500, permanencia=True, penalizacion_estimada=30.0), _o("Sosa", 300, 300)
+    )
+    rot = interpretar(r, anios=2)["rotar_nuevo_cliente"]
+    assert rot["cambios"][0]["penalizacion_estimada"] == 30.0
+    assert "A «tarifa de A» (hasta 30.00 €)" in rot["nota"]
+
+
+def test_en_gas_no_se_habla_de_horas_y_la_tur_se_nombra() -> None:
+    r = Resultado(
+        consulta={"suministro": "gas"},
+        ofertas=[
+            _o("Comercializadora de último recurso", 400, 400, regulada="TUR", precio_unico=False),
+            _o("Gasista", 450, 450, precio_unico=False, permanencia=True),
+        ],
+    )
+    a = interpretar(r, anios=3)
+    assert a["mejor_a_largo_plazo"]["comercializadora"] == "Gasista"
+    assert a["tarifa_regulada"]["tipo"] == "TUR"
+    assert any("La TUR" in x and "50.00 € más barata" in x for x in a["avisos"])
+    assert not any("PVPC" in x or "llano" in x for x in a["avisos"])
+    assert any(x.startswith("1 de 2 ofertas") for x in a["avisos"])
+    assert "sin contar la tarifa regulada" in a["resumen"]
+    assert a["opciones"] == {"todas_las_horas_igual": None, "con_discriminacion_horaria": None}
+
+
+def test_un_horizonte_de_cero_anios_se_rechaza() -> None:
+    with pytest.raises(ArgumentoInvalido, match="anios"):
+        interpretar(_resultado(_o("Sosa", 200, 200)), anios=0)

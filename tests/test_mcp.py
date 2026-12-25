@@ -1,5 +1,6 @@
 import io
 import json
+import re
 import tomllib
 from pathlib import Path
 from typing import Any
@@ -45,7 +46,8 @@ def _llamar(nombre: str, **argumentos: Any) -> dict[str, Any]:
     return resultado
 
 
-def test_handshake_y_lista_de_herramientas() -> None:
+def test_handshake_y_lista_de_herramientas(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(mcp, "puede_leer_ficheros", lambda: True)
     init, lista = _sesion(
         {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "x"}},
         {"jsonrpc": "2.0", "method": "notifications/initialized"},
@@ -120,3 +122,61 @@ def test_server_json_va_con_la_version_del_paquete() -> None:
     assert server["version"] == version
     assert {p["version"] for p in server["packages"]} == {version}
     assert f"mcp-name: {server['name']}" in (raiz / "README.md").read_text()
+
+
+@pytest.mark.parametrize(
+    ("argumentos", "motivo"),
+    [
+        ({"cp": "28001", "consumo": 2500, "potenica": 4}, "potenica"),
+        ({"cp": "28001", "consumo": 2500, "potencia": 0}, "potencia"),
+        ({"cp": "28001", "consumo": 2500, "max_ofertas": 0}, "max_ofertas"),
+        ({"cp": "28001", "consumo": 2500, "anios": 0}, "anios"),
+        ({"cp": "28001", "consumo": 2500, "anios": 2.5}, "entero"),
+        ({"cp": "28001", "consumo": "2500"}, "un número"),
+        ({"cp": "28001", "consumo": True}, "un número"),
+        ({"cp": "28001", "consumo": float("nan")}, "consumo"),
+        ({"cp": "28001", "franjas": [1, 2]}, "franjas"),
+        ({"cp": "28001", "franjas": [1, 2, -3]}, r"franjas\[2\]"),
+        ({"cp": "28001", "consumo": 2500, "suministro": "agua"}, "suministro"),
+        ({"cp": "28001", "consumo": 2500, "empresa": "no"}, "true o false"),
+        ({"qr": QR, "qrs": [QR]}, "no los dos"),
+    ],
+)
+def test_los_argumentos_se_validan_contra_el_esquema(
+    sin_red: list[Consulta], argumentos: dict[str, Any], motivo: str
+) -> None:
+    r = _llamar("comparar_ofertas", **argumentos)
+    assert r["isError"]
+    fallo = json.loads(r["content"][0]["text"])
+    assert fallo["error"] == "ArgumentoInvalido"
+    assert re.search(motivo, fallo["message"])
+    assert not sin_red
+
+
+def test_un_cp_numerico_recupera_el_cero_y_null_es_no_dado(sin_red: list[Consulta]) -> None:
+    r = _llamar("comparar_ofertas", cp=8001, consumo=2500, potencia=None, anios=3.0)
+    assert not r["isError"]
+    assert (sin_red[0].codigo_postal, sin_red[0].potencia) == ("08001", 3.45)
+
+
+def test_leer_factura_qr_sin_qr_dice_que_falta() -> None:
+    fallo = json.loads(_llamar("leer_factura_qr")["content"][0]["text"])
+    assert (fallo["error"], fallo["message"]) == ("ArgumentoInvalido", "falta qr")
+
+
+def test_filtros_y_varios_qr(sin_red: list[Consulta]) -> None:
+    otra = QR.replace("iniF=2026-07-14", "iniF=2026-09-01").replace(
+        "finF=2026-08-16", "finF=2026-10-01"
+    )
+    r = _llamar("comparar_ofertas", qrs=[QR, otra], sin_servicios=True, sin_revision=True)
+    assert not r["isError"]
+    assert (sin_red[0].servicios_adicionales, sin_red[0].revision_precios) == (1, 1)
+    assert "Faltan facturas" in r["structuredContent"]["avisos_consumo"][0]
+    assert "ES0000000000000000XX" not in r["content"][0]["text"]
+
+
+def test_sin_el_extra_no_se_anuncia_leer_factura_archivo(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(mcp, "puede_leer_ficheros", lambda: False)
+    (lista,) = _sesion({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
+    nombres = {t["name"] for t in lista["result"]["tools"]}
+    assert nombres == {"comparar_ofertas", "leer_factura_qr"}

@@ -10,12 +10,11 @@ from __future__ import annotations
 import dataclasses
 import json
 import sys
-from importlib.metadata import PackageNotFoundError, version
-from typing import IO, Any, cast
+from typing import IO, Any
 
-from comparador_luz_gas.analisis import interpretar
-from comparador_luz_gas.cnmc import Consulta, Suministro, comparar
-from comparador_luz_gas.factura import desde_fichero, desde_qr
+from comparador_luz_gas.cnmc import ArgumentoInvalido, comparar, version_paquete
+from comparador_luz_gas.factura import desde_fichero, desde_qr, puede_leer_ficheros
+from comparador_luz_gas.peticion import montar_salida, peticion_desde
 
 # Revisiones del protocolo que habla; a un cliente que pida otra se le ofrece la más nueva.
 PROTOCOL_VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
@@ -60,21 +59,33 @@ TOOLS: list[dict[str, Any]] = [
         "description": "Consulta el comparador oficial de la CNMC y devuelve las ofertas de luz "
         "y/o gas, de la más barata a la más cara, con un análisis a varios años (rotar de "
         "oferta, permanencias, fijo vs. tramos). Luz: `qr`, o `cp` + `consumo`; gas: "
-        "`suministro` gas, `cp` + `consumo_gas`; ambas: lo de luz más `consumo_gas`. `cp`, "
-        "`consumo` o `potencia` explícitos prevalecen sobre el `qr`; sin `qr`, 3,45 kW y "
-        "reparto 2.0TD. Con el texto del QR no hace falta `leer_factura_qr`. Una petición "
+        "`suministro` gas, `cp` + `consumo_gas`; ambas: lo de luz más `consumo_gas`. Con las "
+        "facturas recientes, `qrs` en vez de `qr` anualiza su consumo. `cp`, `consumo` o "
+        "`potencia` explícitos prevalecen sobre el `qr`; sin `qr`, 3,45 kW y reparto "
+        "2.0TD. Con el texto del QR no hace falta `leer_factura_qr`. Una petición "
         "HTTPS sin caché (segundos; límite 90 s); las ofertas cambian con el mercado. Euros, "
         "sin desglose de impuestos. "
         + _ERROR
-        + " (`ArgumentoInvalido` si falta `cp` o consumo; otro si falla la red).",
+        + " (`ArgumentoInvalido` si un argumento falta o no vale; `SinQR`; `ErrorCNMC` si la "
+        "CNMC no contesta o rechaza la consulta, con su motivo).",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "cp": {"type": "string", "description": "código postal, p. ej. 28013"},
-                "consumo": {"type": "number", "description": "consumo anual de luz en kWh"},
-                "consumo_gas": {"type": "number", "description": "consumo anual de gas en kWh"},
+                "cp": {"type": "string", "description": "código postal, 5 dígitos, p. ej. 28013"},
+                "consumo": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "consumo anual de luz en kWh",
+                },
+                "consumo_gas": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "consumo anual de gas en kWh",
+                },
                 "potencia": {
                     "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 15,
                     "description": "potencia contratada en kW (por defecto 3.45)",
                 },
                 "suministro": {
@@ -85,20 +96,43 @@ TOOLS: list[dict[str, Any]] = [
                 },
                 "franjas": {
                     "type": "array",
-                    "items": {"type": "number"},
+                    "items": {"type": "number", "minimum": 0},
                     "minItems": 3,
                     "maxItems": 3,
-                    "description": "consumo anual punta, llano y valle en kWh; por defecto "
-                    "se reparte con el perfil 2.0TD",
+                    "description": "consumo anual punta, llano y valle en kWh; tienen que "
+                    "sumar `consumo` si también se da; por defecto, perfil 2.0TD",
                 },
                 "qr": _QR,
+                "qrs": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "minItems": 1,
+                    "description": "los QR de varias facturas del mismo suministro, sin repetir "
+                    "ni solapar periodos: el consumo anual se extrapola de ellas; no se "
+                    "combina con `qr`",
+                },
                 "mensual": {
                     "type": "boolean",
-                    "description": "con qr, coste de ese periodo de facturación en vez del anual",
+                    "description": "con qr, coste de ese periodo de facturación en vez del "
+                    "anual; con gas necesita además `consumo_factura_gas`",
+                },
+                "consumo_factura_gas": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "con mensual y gas: gas consumido en ese periodo en kWh "
+                    "(el QR es solo de luz)",
                 },
                 "sin_permanencia": {
                     "type": "boolean",
                     "description": "excluir ofertas con permanencia",
+                },
+                "sin_servicios": {
+                    "type": "boolean",
+                    "description": "excluir ofertas con servicios adicionales",
+                },
+                "sin_revision": {
+                    "type": "boolean",
+                    "description": "excluir ofertas con revisión de precios",
                 },
                 "empresa": {"type": "boolean", "description": "suministro que no es vivienda"},
                 "anios": {
@@ -131,11 +165,12 @@ TOOLS: list[dict[str, Any]] = [
         "devuelve sus datos. `qr` es la URL de comparador.cnmc.gob.es impresa en la factura; "
         "de su query se leen `cp` (código postal, obligatorio), `pP1`/`pP2` (potencias, kW), "
         "`caP1`-`caP3` (consumo anual punta/llano/valle, kWh), `cfP1`-`cfP3` (consumo del "
-        "periodo facturado) e `imp` (importe, euros); un campo numérico ausente o ilegible "
+        "periodo facturado) e `imp` (importe, euros); un campo numérico ausente "
         "vale 0. Úsala para ver los datos; para comparar, pasa el QR a `comparar_ofertas`; "
-        "con el archivo, `leer_factura_archivo`. Local e instantánea: sin red ni disco. "
+        "con el archivo, `leer_factura_archivo` si está. Local e instantánea: sin red ni disco. "
         + _ERROR
-        + ": `SinQR` si no es un QR del comparador o falta `cp` (p. ej. QR de gas o de pago).",
+        + ": `SinQR` si no es un QR del comparador falta `cp` (p. ej. QR de gas o de pago) o "
+        "una potencia o consumo no es un número.",
         "inputSchema": {
             "type": "object",
             "properties": {"qr": _QR},
@@ -150,12 +185,13 @@ TOOLS: list[dict[str, Any]] = [
         "description": "Busca el QR del comparador en una factura de luz del disco del "
         "servidor y devuelve los mismos datos que `leer_factura_qr`. `ruta`: si termina en "
         "`.pdf` (sin distinguir mayúsculas) se rasteriza con pdftoppm y se recorren las "
-        "páginas hasta dar con el QR, y se usa el primero; con cualquier otra extensión se "
+        "páginas (hasta 20) y se usa el primer QR; con cualquier otra extensión se "
         "abre como imagen (PNG, JPG...). Úsala cuando tengas el archivo y no el texto del "
         "QR. Necesita el extra `facturas`. Sin red; segundos por PDF, más con un escaneo "
         "malo. "
         + _ERROR
-        + ": `FileNotFoundError`, `RuntimeError` (falta el extra o pdftoppm) o `SinQR`.",
+        + ": `FileNotFoundError`, `FacturaIlegible` (corrupto, cifrado, no es imagen o demasiado "
+        "grande), `RuntimeError` (falta el extra o pdftoppm) o `SinQR`.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -176,82 +212,98 @@ TOOLS: list[dict[str, Any]] = [
 ]
 
 
-class ArgumentoInvalido(ValueError):
-    """Argumentos que no permiten hacer la consulta; se devuelven como error de la herramienta."""
+_TIPOS: dict[str, tuple[type, ...]] = {
+    "string": (str,),
+    "number": (int, float),
+    "integer": (int,),
+    "boolean": (bool,),
+    "array": (list,),
+}
+_NOMBRE_TIPO = {
+    "string": "un texto",
+    "number": "un número",
+    "integer": "un entero",
+    "boolean": "true o false",
+    "array": "una lista",
+}
+
+
+def _validar_valor(nombre: str, valor: Any, esquema: dict[str, Any]) -> Any:
+    tipo = esquema["type"]
+    if tipo == "integer" and isinstance(valor, float) and valor.is_integer():
+        valor = int(valor)
+    if not isinstance(valor, _TIPOS[tipo]) or (isinstance(valor, bool) and tipo != "boolean"):
+        raise ArgumentoInvalido(f"{nombre} tiene que ser {_NOMBRE_TIPO[tipo]}, no {valor!r:.60}")
+    if "enum" in esquema and valor not in esquema["enum"]:
+        raise ArgumentoInvalido(f"{nombre} tiene que ser uno de {esquema['enum']}")
+    # Escritas en positivo para que un NaN, que no cumple ninguna, tampoco pase.
+    if "minimum" in esquema and not valor >= esquema["minimum"]:
+        raise ArgumentoInvalido(f"{nombre} tiene que ser {esquema['minimum']} o más, no {valor}")
+    if "exclusiveMinimum" in esquema and not valor > esquema["exclusiveMinimum"]:
+        raise ArgumentoInvalido(
+            f"{nombre} tiene que ser mayor que {esquema['exclusiveMinimum']}, no {valor}"
+        )
+    if "maximum" in esquema and not valor <= esquema["maximum"]:
+        raise ArgumentoInvalido(f"{nombre} no puede pasar de {esquema['maximum']}, y es {valor}")
+    if isinstance(valor, list):
+        if not esquema.get("minItems", 0) <= len(valor) <= esquema.get("maxItems", len(valor)):
+            raise ArgumentoInvalido(f"{nombre} no puede llevar {len(valor)} valores")
+        return [_validar_valor(f"{nombre}[{i}]", x, esquema["items"]) for i, x in enumerate(valor)]
+    return valor
+
+
+def validar(nombre: str, argumentos: dict[str, Any]) -> dict[str, Any]:
+    """Comprueba los argumentos contra el `inputSchema` publicado de esa herramienta.
+
+    Solo entiende las palabras de JSON Schema que usan los esquemas de `TOOLS`. Un
+    argumento a null cuenta como no dado.
+    """
+    esquema = next(t["inputSchema"] for t in TOOLS if t["name"] == nombre)
+    propiedades = esquema["properties"]
+    a = {k: v for k, v in argumentos.items() if v is not None}
+    if sobran := sorted(a.keys() - propiedades.keys()):
+        raise ArgumentoInvalido(
+            f"argumento desconocido: {', '.join(sobran)}. Admite: {', '.join(propiedades)}"
+        )
+    if faltan := [k for k in esquema.get("required", []) if k not in a]:
+        raise ArgumentoInvalido(f"falta {', '.join(faltan)}")
+    # Un código postal en número ha perdido, como mucho, los ceros de delante.
+    if type(a.get("cp")) is int:
+        a["cp"] = f"{a['cp']:05d}"
+    return {k: _validar_valor(k, v, propiedades[k]) for k, v in a.items()}
 
 
 def _comparar_ofertas(a: dict[str, Any]) -> dict[str, Any]:
-    factura = desde_qr(a["qr"]) if a.get("qr") else None
-    cp = a.get("cp") or (factura.codigo_postal if factura else None)
-    consumo = a.get("consumo")
-    consumo_luz = (
-        consumo if consumo is not None else (factura.consumo_anual_total if factura else 0)
+    if "qr" in a and "qrs" in a:
+        raise ArgumentoInvalido("da qr o qrs, no los dos")
+    qrs = a.get("qrs") or ([a["qr"]] if a.get("qr") else [])
+    peticion = peticion_desde(a, [desde_qr(x) for x in qrs])
+    return montar_salida(
+        comparar(peticion.consulta),
+        peticion,
+        anios=a.get("anios", 3),
+        max_ofertas=a.get("max_ofertas", 20),
     )
-    consumo_gas = a.get("consumo_gas") or 0
-    potencia = a.get("potencia") or (factura.potencia if factura else 3.45)
-    suministro = a.get("suministro") or "luz"
-    if suministro not in ("luz", "gas", "ambas"):
-        raise ArgumentoInvalido("suministro es luz, gas o ambas")
-
-    if not cp:
-        raise ArgumentoInvalido("hace falta cp (o qr, que ya lo trae)")
-    if suministro in ("luz", "ambas") and not consumo_luz:
-        raise ArgumentoInvalido("consumo es obligatorio para luz")
-    if suministro in ("gas", "ambas") and not consumo_gas:
-        raise ArgumentoInvalido("consumo_gas es obligatorio para gas")
-    if a.get("mensual") and not factura:
-        raise ArgumentoInvalido("mensual necesita qr: el periodo y sus fechas los da el QR")
-
-    franjas = a.get("franjas")
-    if franjas is not None:
-        if len(franjas) != 3:
-            raise ArgumentoInvalido("franjas necesita tres valores: punta, llano, valle")
-        franjas = (float(franjas[0]), float(franjas[1]), float(franjas[2]))
-    elif factura and consumo is None:
-        # Reparto real de la factura; si han forzado otro consumo, ya no cuadra.
-        franjas = factura.consumo_anual
-
-    r = comparar(
-        Consulta(
-            codigo_postal=str(cp),
-            consumo_anual_luz=float(consumo_luz),
-            consumo_anual_gas=float(consumo_gas),
-            potencia=float(potencia),
-            suministro=cast(Suministro, suministro),
-            franjas=franjas,
-            vivienda=not a.get("empresa"),
-            permanencia=1 if a.get("sin_permanencia") else 2,
-            **(factura.periodo if a.get("mensual") and factura else {}),
-        )
-    )
-    salida = r.to_dict()
-    salida["analisis"] = interpretar(r, int(a.get("anios") or 3))
-    ofertas = salida.get("ofertas", [])
-    tope = int(a.get("max_ofertas") or 20)
-    if len(ofertas) > tope:
-        salida["ofertas"] = ofertas[:tope]
-        salida["ofertas_omitidas"] = len(ofertas) - tope
-    if factura:
-        salida["factura"] = dataclasses.asdict(factura)
-    return salida
 
 
 def llamar(nombre: str, argumentos: dict[str, Any]) -> dict[str, Any]:
     """Ejecuta una herramienta; `handle` convierte sus excepciones en un error de la herramienta."""
+    a = validar(nombre, argumentos)
     if nombre == "comparar_ofertas":
-        return _comparar_ofertas(argumentos)
+        return _comparar_ofertas(a)
     if nombre == "leer_factura_qr":
-        return dataclasses.asdict(desde_qr(str(argumentos["qr"])))
-    if nombre == "leer_factura_archivo":
-        return dataclasses.asdict(desde_fichero(str(argumentos["ruta"])))
-    raise KeyError(nombre)
+        return dataclasses.asdict(desde_qr(a["qr"]))
+    return dataclasses.asdict(desde_fichero(a["ruta"]))
 
 
-def _version() -> str:
-    try:
-        return version("comparador-luz-gas")
-    except PackageNotFoundError:  # pragma: no cover - solo sin instalar
-        return "0"
+def herramientas() -> list[dict[str, Any]]:
+    """Las que funcionan en esta instalación.
+
+    Sin el extra `facturas` o sin poppler no se anuncia `leer_factura_archivo`: el
+    modelo la elegiría para fallar siempre. Si aun así la llaman, el error dice qué
+    instalar.
+    """
+    return [t for t in TOOLS if t["name"] != "leer_factura_archivo" or puede_leer_ficheros()]
 
 
 def handle(message: Any) -> dict[str, Any] | None:
@@ -268,12 +320,12 @@ def handle(message: Any) -> dict[str, Any] | None:
         result: dict[str, Any] = {
             "protocolVersion": pedida if pedida in PROTOCOL_VERSIONS else PROTOCOL_VERSIONS[0],
             "capabilities": {"tools": {}},
-            "serverInfo": {"name": "comparador-luz-gas", "version": _version()},
+            "serverInfo": {"name": "comparador-luz-gas", "version": version_paquete()},
         }
     elif method == "ping":
         result = {}
     elif method == "tools/list":
-        result = {"tools": TOOLS}
+        result = {"tools": herramientas()}
     elif method == "tools/call":
         nombre, argumentos = params.get("name"), params.get("arguments") or {}
         if nombre not in {t["name"] for t in TOOLS} or not isinstance(argumentos, dict):

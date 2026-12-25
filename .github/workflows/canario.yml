@@ -1,0 +1,53 @@
+name: Canario CNMC
+
+# La API del comparador no está documentada ni versionada: si cambia, el paquete
+# publicado deja de funcionar y nada más lo avisa. Una vez por semana se consulta
+# de verdad y, si falla, se abre una issue (o se comenta en la que siga abierta).
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch: {}
+
+permissions: {}
+
+concurrency:
+  group: canario
+  cancel-in-progress: true
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: make sync
+      - name: Consultar la API real
+        run: |
+          set -o pipefail
+          make test-live 2>&1 | tee live.log
+      - name: Avisar en una issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITULO: "Canario: la API de la CNMC no responde como se espera"
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          touch live.log
+          {
+            echo "Ha fallado \`make test-live\` contra la API real: $RUN_URL"
+            echo
+            echo '```text'
+            tail -n 40 live.log | cut -c1-300
+            echo '```'
+          } > cuerpo.md
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$TITULO\"" --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body-file cuerpo.md
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITULO" --body-file cuerpo.md
+          fi
