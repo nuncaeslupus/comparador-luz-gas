@@ -126,9 +126,21 @@ def test_mensual_con_gas(sin_red: None, capsys: pytest.CaptureFixture[str]) -> N
     assert json.loads(capsys.readouterr().out)["consulta"]["periodo"]["consumo_gas"] == 300
 
 
-def test_dos_potencias_distintas_se_avisan(
-    sin_red: None, capsys: pytest.CaptureFixture[str]
+@pytest.mark.parametrize(
+    ("extra", "potencias"),
+    [
+        ([], (3.3, 4.6)),
+        (["--potencia", "5"], (5, 5)),
+        (["--potencia-valle", "7"], (3.3, 7)),
+        (["--potencia", "5", "--potencia-valle", "7"], (5, 7)),
+    ],
+)
+def test_las_dos_potencias_de_la_factura_y_lo_explicito(
+    sin_red: None,
+    capsys: pytest.CaptureFixture[str],
+    extra: list[str],
+    potencias: tuple[float, float],
 ) -> None:
-    assert cli.main(["--qr", QR.replace("pP1=4.6", "pP1=3.3")]) == 0
-    salida = json.loads(capsys.readouterr().out)
-    assert "dos potencias" in salida["avisos_consumo"][0]
+    assert cli.main(["--qr", QR.replace("pP1=4.6", "pP1=3.3"), *extra]) == 0
+    consulta = json.loads(capsys.readouterr().out)["consulta"]
+    assert (consulta["potencia"], consulta["potencia_valle"]) == potencias

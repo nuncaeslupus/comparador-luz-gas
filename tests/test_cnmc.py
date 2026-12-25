@@ -81,7 +81,13 @@ def test_respuesta_vacia_no_revienta() -> None:
 CLAVES_OFERTA = {
     *("id", "comercializadora", "oferta", "importePrimerAnio", "importeSegundoAnio"),
     *("penalizacion", "importeEstimadoPenalizacion", "validez", "verde", "tienePrecioUnico"),
-    *("serviciosAdicionales", "tipoServicioAdicional", "tipoElectricidad", "tipoGas"),
+    *(
+        "serviciosAdicionales",
+        "tipoServicioAdicional",
+        "tipoElectricidad",
+        "tipoGas",
+        "tipoRevision",
+    ),
 }
 _LIVE: dict[str, Any] = {
     "codigo_postal": "28001",
@@ -272,6 +278,17 @@ def test_un_segundo_anio_nulo_es_sin_dato() -> None:
     ("validez", "solo_nuevos"),
     [(o["validez"], "nuevos clientes" in o["validez"]) for o in FIXTURE["resultadoComparador"]]
     + [
+        # Los demás textos vistos en la API el 25-12-2026.
+        ("Válida para nuevos clientes que cumplen ciertos requisitos (ver detalle)", True),
+        ("Válida para consumidores domésticos y pequeños negocios", False),
+        ("Válida sólo para consumidores no domésticos", False),
+        ("Oferta válida solo para comercios o negocios", False),
+        (
+            "Válido para clientes domésticos, pequeños negocios y comunidades de propietarios.",
+            False,
+        ),
+        ("Oferta válida sólo para consumidores con derecho a TUR", False),
+        # Inventados: otras formas de decirlo.
         ("Solo clientes nuevos", True),
         ("Válida para nuevas contrataciones", True),
         ("Clientes nuevos y actuales", False),
@@ -291,6 +308,29 @@ def test_se_reconoce_la_tarifa_regulada() -> None:
     dual = parsear(CONJUNTAS, Consulta(codigo_postal="28001", suministro="ambas"))
     assert dual.alternativa_por_separado is not None
     assert dual.alternativa_por_separado["gas"]["regulada"] == "TUR"
+
+
+def test_el_pvpc_previsto_tambien_es_regulado() -> None:
+    # La API devuelve dos: el histórico (PVPC) y el del año que viene (COR), con segundo año.
+    r = parsear(_respuesta(tipoElectricidad="COR", tipoRevision=2), Consulta("28001"))
+    assert (r.ofertas[0].regulada, r.ofertas[0].revision) == ("PVPC", "trimestral")
+
+
+def test_punta_en_la_primera_franja_y_valle_en_la_segunda() -> None:
+    p = _params(Consulta(codigo_postal="28001", potencia=3.3, potencia_valle=5.5))
+    franjas = [p[f"potencia{n}Franja"] for n in ("Primera", "Segunda", "Tercera", "Sexta")]
+    assert (p["potencia"], franjas) == ("5.5", ["3.3", "5.5", "5.5", "5.5"])
+    with pytest.raises(ArgumentoInvalido, match="valle"):
+        Consulta(codigo_postal="28001", potencia=3.3, potencia_valle=16)
+
+
+@pytest.mark.live
+def test_live_la_potencia_de_punta_cambia_el_importe() -> None:
+    def pvpc(punta: float) -> float:
+        c = Consulta("28001", consumo_anual_luz=2500, potencia=punta, potencia_valle=5.5)
+        return next(o.importe_primer_anio for o in comparar(c).ofertas if o.regulada)
+
+    assert pvpc(3.3) < pvpc(5.5) - 10
 
 
 def test_una_oferta_fija_de_la_comercializadora_de_referencia_no_es_regulada() -> None:
@@ -343,6 +383,31 @@ def test_los_fallos_de_red_son_errorcnmc(monkeypatch: pytest.MonkeyPatch, fallo:
     _con_red(monkeypatch, fallo)
     with pytest.raises(ErrorCNMC):
         comparar(Consulta(codigo_postal="28001"))
+
+
+def test_una_conexion_cortada_se_reintenta(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    peticiones = _con_red(monkeypatch, urllib.error.URLError(ConnectionResetError("cortada")))
+    with pytest.raises(ErrorCNMC, match="cortada"):
+        comparar(Consulta(codigo_postal="28001"))
+    assert len(peticiones) == 3
+
+
+def test_los_reintentos_no_pasan_del_limite_de_tiempo(monkeypatch: pytest.MonkeyPatch) -> None:
+    reloj = [0.0]
+    limites = []
+
+    def urlopen(req: Any, timeout: float) -> Any:
+        limites.append(timeout)
+        reloj[0] += 5
+        raise urllib.error.URLError(ConnectionResetError("cortada"))
+
+    monkeypatch.setattr("time.monotonic", lambda: reloj[0])
+    monkeypatch.setattr("time.sleep", lambda s: reloj.__setitem__(0, reloj[0] + s))
+    monkeypatch.setattr("urllib.request.urlopen", urlopen)
+    with pytest.raises(ErrorCNMC, match="cortada"):
+        comparar(Consulta(codigo_postal="28001"), timeout=12)
+    assert limites == [12, 5]
 
 
 def test_html_en_vez_de_json_y_user_agent_con_la_version(monkeypatch: pytest.MonkeyPatch) -> None:
