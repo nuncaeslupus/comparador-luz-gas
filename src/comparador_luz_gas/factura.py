@@ -93,8 +93,13 @@ class Factura:
 
     @property
     def potencia(self) -> float:
-        """La que pide el comparador: la mayor de las dos contratadas."""
+        """La mayor de las dos contratadas."""
         return max(self.potencia_p1, self.potencia_p2)
+
+    @property
+    def potencias(self) -> tuple[float, float]:
+        """(punta, valle); si el QR solo trae una, es la misma en las dos."""
+        return self.potencia_p1 or self.potencia, self.potencia_p2 or self.potencia
 
     def resumen(self) -> dict[str, Any]:
         """Los datos de la factura para acompañar a una comparación.
@@ -127,7 +132,8 @@ class Factura:
         campos: dict[str, Any] = {
             "codigo_postal": self.codigo_postal,
             "consumo_anual_luz": self.consumo_anual_total,
-            "potencia": self.potencia,
+            "potencia": self.potencias[0],
+            "potencia_valle": self.potencias[1],
             "suministro": "luz",
             "franjas": self.consumo_anual,
         }
@@ -207,8 +213,11 @@ def avisos_anualizar(facturas: Sequence[Factura]) -> list[str]:
 
 
 def _f(params: dict[str, list[str]], clave: str) -> float:
-    """Un número del QR; ausente o vacío es 0. Admite coma decimal."""
-    texto = params.get(clave, [""])[0].strip()
+    """Un número del QR; ausente o vacío es 0. Admite coma decimal y unidades.
+
+    La web de la CNMC acepta también una forma con unidades: `pP1=4.6kW&caP1=740kWh`.
+    """
+    texto = re.sub(r"\s*(kWh?|€)$", "", params.get(clave, [""])[0].strip(), flags=re.I)
     if not texto:
         return 0.0
     try:

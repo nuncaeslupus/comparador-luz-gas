@@ -75,15 +75,11 @@ def peticion_desde(a: dict[str, Any], facturas: Sequence[Factura] = ()) -> Petic
     if con_gas and not consumo_gas:
         raise ArgumentoInvalido("consumo_gas es obligatorio para gas")
 
-    potencia = a.get("potencia")
+    # Una potencia explícita vale para las dos franjas, salvo que se dé también la de valle.
+    potencia, valle = a.get("potencia"), a.get("potencia_valle")
     if potencia is None:
-        potencia = ultima.potencia if ultima else POTENCIA_POR_DEFECTO
-        if ultima and con_luz and ultima.potencia_p1 != ultima.potencia_p2:
-            avisos.append(
-                f"La factura tiene dos potencias ({ultima.potencia_p1} kW en punta y "
-                f"{ultima.potencia_p2} kW en valle) y se ha comparado con la mayor en las dos: "
-                "el término de potencia sale algo más caro de lo que pagarías."
-            )
+        potencia, de_factura = ultima.potencias if ultima else (POTENCIA_POR_DEFECTO, None)
+        valle = de_factura if valle is None else valle
 
     return Peticion(
         Consulta(
@@ -91,6 +87,7 @@ def peticion_desde(a: dict[str, Any], facturas: Sequence[Factura] = ()) -> Petic
             consumo_anual_luz=consumo or 0,
             consumo_anual_gas=consumo_gas,
             potencia=potencia,
+            potencia_valle=valle,
             suministro=suministro,
             franjas=franjas,
             vivienda=not a.get("empresa"),

@@ -16,7 +16,8 @@ publicación de las releases de GitHub.
   el MCP (#79, #83).
 - `regulada` (PVPC o TUR) y `detalle_servicios` en cada oferta; `tarifa_regulada` en el
   análisis (#77, #78).
-- Aviso cuando la factura tiene dos potencias distintas (#72).
+- `--potencia-valle` (`potencia_valle` en el MCP y en `Consulta`), y `revision` en cada
+  oferta: cada cuánto puede cambiar el precio (#72, #78).
 - Canario semanal contra la API real de la CNMC (#84).
 
 ### Cambiado
@@ -37,6 +38,11 @@ publicación de las releases de GitHub.
   pasadas ampliadas o da `SinQR` (#70).
 - Los errores HTTP de la CNMC llevan su motivo, y una respuesta con otra forma da
   `RespuestaInesperada` (#73).
+- Con dos potencias distintas se manda cada una en su franja, como la web; antes iba la
+  mayor en las dos y el importe salía inflado (#72).
+- El PVPC previsto para el año siguiente ya no entra como una oferta fija más (#78).
+- Si la CNMC corta la conexión, se reintenta hasta dos veces.
+- Un QR con unidades (`pP1=4.6kW`) se lee bien.
 - El redondeo del modo factura ya no puede dar un consumo de valle negativo (#74).
 - En gas, el análisis no habla de franjas horarias ni del PVPC (#77).
 - EDP ya no figura como «grande ausente»: no vende a hogares (#78).

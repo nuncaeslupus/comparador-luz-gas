@@ -139,6 +139,19 @@ def test_avisos_de_anualizar_por_pocos_dias_y_por_huecos() -> None:
     assert "2026-07-01 → 2026-09-01" in avisos_anualizar([a, b, c])[0]
 
 
+def test_la_consulta_lleva_las_dos_potencias() -> None:
+    c = desde_qr(QR.replace("pP1=4.6", "pP1=3.3")).consulta()
+    assert c.potencias == (3.3, 4.6)
+    # Si solo viene una, vale para las dos franjas.
+    assert desde_qr(QR.replace("&pP2=4.6", "")).consulta().potencias == (4.6, 4.6)
+
+
+def test_los_numeros_del_qr_admiten_unidades() -> None:
+    con_unidades = QR.replace("pP1=4.6", "pP1=4.6kW").replace("caP1=740", "caP1=740kWh")
+    f = desde_qr(con_unidades)
+    assert (f.potencia_p1, f.consumo_anual[0]) == (4.6, 740)
+
+
 def test_los_numeros_del_qr_admiten_coma_y_no_admiten_basura() -> None:
     assert desde_qr(QR.replace("pP1=4.6", "pP1=4,6")).potencia_p1 == 4.6
     for malo in ("nan", "inf", "1e999", "mucho"):

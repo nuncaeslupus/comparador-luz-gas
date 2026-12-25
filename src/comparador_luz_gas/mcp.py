@@ -88,6 +88,12 @@ TOOLS: list[dict[str, Any]] = [
                     "maximum": 15,
                     "description": "potencia contratada en kW (por defecto 3.45)",
                 },
+                "potencia_valle": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 15,
+                    "description": "potencia en valle en kW, si no es la misma que en punta",
+                },
                 "suministro": {
                     "type": "string",
                     "enum": ["luz", "gas", "ambas"],

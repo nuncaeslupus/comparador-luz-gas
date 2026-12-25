@@ -107,7 +107,7 @@ Sin `--texto` imprime JSON con las claves `modo`, `importes`, `consulta`, `cober
  "importe_primer_anio": 653.02, "importe_segundo_anio": 0.0, "permanencia": false,
  "servicios_adicionales": false, "verde": false, "validez": "Válida para consumidores con derecho a PVPC",
  "precio_unico": false, "id_oferta": 180, "penalizacion_estimada": 0, "solo_nuevos_clientes": false,
- "regulada": "PVPC", "detalle_servicios": null}
+ "regulada": "PVPC", "revision": "anual", "detalle_servicios": null}
 ```
 
 Desde Python:
@@ -208,7 +208,7 @@ comparador-luz-gas --factura factura.pdf --solo-datos             # solo lee el 
 comparador-luz-gas --factura julio.pdf --factura agosto.pdf       # anualiza esas facturas
 ```
 
-Otras opciones: `--potencia` (kW, 3,45 por defecto), `--empresa` (suministro que no es
+Otras opciones: `--potencia` (kW, 3,45 por defecto), `--potencia-valle` (si no es la misma), `--empresa` (suministro que no es
 vivienda), `--sin-servicios` y `--sin-revision` (excluir ofertas con servicios adicionales o
 con revisión de precios), `--max-ofertas` (recorta el JSON), `--consumo-factura-gas` (con
 `--mensual` y gas: el QR es solo de luz). `comparador-luz-gas --help` las lista todas.
@@ -217,7 +217,7 @@ Con `--franjas` y sin `--consumo`, el total es la suma de las tres; si das los d
 cuadrar.
 
 Campos de `Consulta`: `codigo_postal` (obligatorio), `consumo_anual_luz`,
-`consumo_anual_gas`, `potencia` (3.45), `suministro` (`"luz"`, `"gas"`, `"ambas"`),
+`consumo_anual_gas`, `potencia` (3.45), `potencia_valle` (si falta, la misma), `suministro` (`"luz"`, `"gas"`, `"ambas"`),
 `franjas` (`(punta, llano, valle)`; si falta, perfil 2.0TD), `vivienda` (`True`),
 `permanencia` y `servicios_adicionales` (`2`; `1` = solo ofertas sin ellos).
 
@@ -238,8 +238,6 @@ Campos de `Consulta`: `codigo_postal` (obligatorio), `consumo_anual_luz`,
   discriminación horaria anterior, usa solo facturas posteriores a esa fecha.
 - **Sin histórico.** El catálogo no lleva fechas de alta ni caducidad, y la CNMC no
   publica el histórico, así que no se puede decir en qué mes conviene cambiar.
-- **Dos potencias distintas.** Si la factura tiene una en punta y otra en valle, se compara
-  con la mayor en las dos y la salida lo avisa.
 - **Leer facturas del disco** tiene topes: 50 MB, 20 páginas, 120 Mpx y 3 minutos.
 - **QR escaneado:** 400 dpi aguanta JPEG, giro y desenfoque; 300 dpi va bien salvo
   desenfoque; 200 dpi solo si está limpio; 150 dpi no se lee.

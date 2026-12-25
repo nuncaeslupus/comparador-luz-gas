@@ -12,6 +12,7 @@ import http.client
 import json
 import math
 import re
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -120,8 +121,21 @@ _CAMPOS_A_CERO = (
 )
 
 
-# «Solo nuevos clientes» es texto libre de la CNMC. Los fixtures solo traen «nuevos
-# clientes»; el resto son variantes razonables de la misma restricción.
+# Qué significa cada `tipoRevision`, según la web del comparador.
+_REVISION = {
+    1: "mensual",
+    2: "trimestral",
+    3: "tres veces al año",
+    4: "semestral",
+    5: "anual",
+    6: "cada dos años",
+    7: "cada tres años",
+    8: "cada cinco años",
+}
+
+# «Solo nuevos clientes» es texto libre de la CNMC. En las ofertas de luz y gas
+# de seis provincias (25-12-2026) solo sale «nuevos clientes», y los textos que se vieron
+# están en los tests; el resto son variantes razonables de la misma restricción.
 _NUEVO_CLIENTE = re.compile(
     r"\bnuev[oa]s?\s+(client|contrata|alta)|\b(clientes?|contrataci\w+|altas?)\s+nuev", re.I
 )
@@ -156,7 +170,7 @@ class Consulta:
     codigo_postal: str
     consumo_anual_luz: float = 0.0
     consumo_anual_gas: float = 0.0
-    potencia: float = 3.45
+    potencia: float = 3.45  # la de punta, si la de valle es otra
     suministro: Suministro = "luz"
     # Consumo por franja; si se deja en None se reparte con PERFIL_2TD.
     franjas: tuple[float, float, float] | None = None
@@ -176,6 +190,7 @@ class Consulta:
     inicio_factura: str = ""  # ISO YYYY-MM-DD, tal como lo da el QR
     fin_factura: str = ""
     fecha_factura: str = ""
+    potencia_valle: float | None = None  # None: la misma que en punta
 
     def __post_init__(self) -> None:
         if self.suministro not in _ENDPOINT:
@@ -193,15 +208,14 @@ class Consulta:
         ):
             if not (math.isfinite(valor) and valor >= 0):
                 raise ArgumentoInvalido(f"{nombre} no puede ser {valor}")
-        if not (math.isfinite(self.potencia) and self.potencia >= 0):
-            raise ArgumentoInvalido(f"potencia no puede ser {self.potencia}")
-        if self.suministro != "gas":
-            if not self.potencia:
-                raise ArgumentoInvalido("potencia tiene que ser mayor que 0 kW")
-            if self.tarifa == 4 and self.potencia > 15:
-                raise ArgumentoInvalido(
-                    f"potencia {self.potencia} kW: el peaje 2.0TD llega hasta 15 kW"
-                )
+        for nombre, kw in zip(("potencia", "potencia de valle"), self.potencias, strict=True):
+            if not (math.isfinite(kw) and kw >= 0):
+                raise ArgumentoInvalido(f"{nombre} no puede ser {kw}")
+            if self.suministro != "gas":
+                if not kw:
+                    raise ArgumentoInvalido(f"{nombre} tiene que ser mayor que 0 kW")
+                if self.tarifa == 4 and kw > 15:
+                    raise ArgumentoInvalido(f"{nombre} {kw} kW: el peaje 2.0TD llega hasta 15 kW")
         for nombre in ("permanencia", "servicios_adicionales", "revision_precios"):
             if getattr(self, nombre) not in (1, 2):
                 raise ArgumentoInvalido(f"{nombre} es 1 (solo sin) o 2 (indiferente)")
@@ -234,6 +248,11 @@ class Consulta:
             )
 
     @property
+    def potencias(self) -> tuple[float, float]:
+        """(punta, valle) en kW."""
+        return self.potencia, self.potencia if self.potencia_valle is None else self.potencia_valle
+
+    @property
     def modo(self) -> str:
         return "factura" if self.consumo_factura is not None else "anual"
 
@@ -263,6 +282,8 @@ class Oferta:
     """La oferta no la puede contratar quien ya es cliente de esa comercializadora."""
     regulada: str | None = None
     """"PVPC" o "TUR" si es la tarifa regulada: su precio cambia con el mercado."""
+    revision: str | None = None
+    """Cada cuánto puede cambiar el precio: "anual", "trimestral"..."""
     detalle_servicios: str | None = None
     """Qué servicio adicional incluye, si lo dice la CNMC."""
 
@@ -318,7 +339,8 @@ def _importe(o: dict[str, Any], clave: str) -> float:
 
 def _regulada(o: dict[str, Any]) -> str | None:
     luz, gas = o.get("tipoElectricidad"), o.get("tipoGas")
-    if luz == "PVPC":
+    # COR es el PVPC previsto para el año que viene; el histórico va como PVPC.
+    if luz in ("PVPC", "COR"):
         return "PVPC"
     if "TUR" in str(gas or ""):
         return "TUR"
@@ -352,6 +374,7 @@ def _oferta(o: Any) -> Oferta:
                 _NUEVO_CLIENTE.search(validez) and not _YA_CLIENTES.search(validez)
             ),
             regulada=_regulada(o),
+            revision=_REVISION.get(o.get("tipoRevision")),
             detalle_servicios=o.get("tipoServicioAdicional"),
         )
     except (AttributeError, KeyError, TypeError) as e:
@@ -384,10 +407,11 @@ def _enteros(franjas: tuple[float, float, float]) -> tuple[int, int, int]:
 def _params(c: Consulta) -> dict[str, str]:
     _, tipo, _ = _ENDPOINT[c.suministro]
     f1, f2, f3 = c.reparto()
+    mayor = max(c.potencias)
     p: dict[str, Any] = {
         "tipoSuministro": tipo,
         "codigoPostal": c.codigo_postal,
-        "potencia": c.potencia,
+        "potencia": mayor,
         "consumoAnualE": c.consumo_anual_luz,
         "consumoAnualEOrig": c.consumo_anual_luz,
         "consumoPrimeraFranja": f1,
@@ -407,11 +431,14 @@ def _params(c: Consulta) -> dict[str, str]:
     # El backend exige las seis franjas de potencia y consumo, y una batería de
     # campos que solo se usan al comparar contra una factura escaneada (QR).
     for n in ("Primera", "Segunda", "Tercera", "Cuarta", "Quinta", "Sexta"):
-        p[f"potencia{n}Franja"] = c.potencia
+        p[f"potencia{n}Franja"] = mayor
         p.setdefault(f"consumo{n}Franja", 0)
     for n in ("Cuarta", "Quinta", "Sexta"):
         p[f"consumo{n}Franja"] = 0
-    p["potenciaAutoconsumo"] = c.potencia
+    # Como el formulario de la web: punta en la primera, valle en la segunda. Las otras
+    # cuatro no cuentan con el peaje 2.0TD (comprobado contra la API).
+    p["potenciaPrimeraFranja"], p["potenciaSegundaFranja"] = c.potencias
+    p["potenciaAutoconsumo"] = mayor
     for k in _CAMPOS_A_CERO:
         p[k] = 0
     p["cups"] = "0000"
@@ -434,6 +461,21 @@ def _params(c: Consulta) -> dict[str, str]:
     return {k: str(v) for k, v in p.items()}
 
 
+def _descargar(req: urllib.request.Request, timeout: float) -> bytes:
+    """El servidor corta de vez en cuando la conexión nada más abrirla: se reintenta."""
+    for intento in (1, 2, 3):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:  # noqa: S310  # URL https:// fija
+                cuerpo: bytes = r.read()
+                return cuerpo
+        except OSError as e:
+            cortada = isinstance(getattr(e, "reason", e), ConnectionResetError)
+            if intento == 3 or not cortada:
+                raise
+            time.sleep(2)
+    raise AssertionError("inalcanzable")
+
+
 def _fetch(c: Consulta, timeout: float) -> dict[str, Any]:
     ruta, _, _ = _ENDPOINT[c.suministro]
     url = f"{BASE}/{ruta}?" + urllib.parse.urlencode(_params(c))
@@ -445,8 +487,7 @@ def _fetch(c: Consulta, timeout: float) -> dict[str, Any]:
         },
     )
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:  # noqa: S310  # misma URL https:// de arriba
-            cuerpo = r.read()
+        cuerpo = _descargar(req, timeout)
     except urllib.error.HTTPError as e:
         # El cuerpo es donde la CNMC dice qué parámetro rechaza.
         try:
@@ -502,7 +543,8 @@ def parsear(payload: Any, c: Consulta) -> Resultado:
             "suministro": c.suministro,
             "consumo_anual_luz": c.consumo_anual_luz,
             "consumo_anual_gas": c.consumo_anual_gas,
-            "potencia": c.potencia,
+            "potencia": c.potencias[0],
+            "potencia_valle": c.potencias[1],
             "reparto_franjas": list(c.reparto()),
             **(
                 {

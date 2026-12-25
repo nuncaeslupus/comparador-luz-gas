@@ -70,6 +70,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--consumo", type=float, help="consumo anual de luz en kWh")
     p.add_argument("--consumo-gas", type=float, default=0, help="consumo anual de gas en kWh")
     p.add_argument("--potencia", type=float, help="potencia contratada en kW")
+    p.add_argument(
+        "--potencia-valle", type=float, help="potencia en valle en kW, si no es la de punta"
+    )
     origen = p.add_mutually_exclusive_group()
     origen.add_argument(
         "--factura",
@@ -151,10 +154,15 @@ def _argumentos(a: argparse.Namespace) -> dict[str, Any]:
     return args
 
 
+def _kw(f: Factura) -> str:
+    punta, valle = f.potencias
+    return f"{punta}" if punta == valle else f"{punta}/{valle}"
+
+
 def _cabecera(f: Factura) -> str:
     fecha = f" del {f.fecha_factura}" if f.fecha_factura else ""
     return (
-        f"Factura{fecha}: {f.consumo_anual_total:.0f} kWh/año, {f.potencia} kW, "
+        f"Factura{fecha}: {f.consumo_anual_total:.0f} kWh/año, {_kw(f)} kW, "
         f"CP {f.codigo_postal}. Periodo {f.inicio_factura}→{f.fin_factura}: "
         f"{sum(f.consumo_factura):.0f} kWh, pagaste {f.importe:.2f} €."
     )
