@@ -8,5 +8,5 @@ authors:
 repository-code: "https://github.com/nuncaeslupus/comparador-luz-gas"
 url: "https://pypi.org/project/comparador-luz-gas/"
 license: MIT
-version: 0.2.6
-date-released: 2026-11-26
+version: 0.3.0
+date-released: 2026-12-25

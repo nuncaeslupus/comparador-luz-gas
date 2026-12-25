@@ -5,6 +5,8 @@ publicación de las releases de GitHub.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-25
+
 ### Añadido
 - Workflow de OpenSSF Scorecard, procedencia de compilación (attestation) de las
   distribuciones, acciones fijadas a SHA, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`,
@@ -93,7 +95,8 @@ publicación de las releases de GitHub.
 - Primera versión: consulta a la CNMC, lectura del QR de la factura, análisis a largo plazo,
   CLI y publicación automática en PyPI.
 
-[Unreleased]: https://github.com/nuncaeslupus/comparador-luz-gas/compare/v0.2.6...HEAD
+[Unreleased]: https://github.com/nuncaeslupus/comparador-luz-gas/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/nuncaeslupus/comparador-luz-gas/compare/v0.2.6...v0.3.0
 [0.2.6]: https://github.com/nuncaeslupus/comparador-luz-gas/compare/v0.2.5...v0.2.6
 [0.2.5]: https://github.com/nuncaeslupus/comparador-luz-gas/compare/v0.2.4...v0.2.5
 [0.2.4]: https://github.com/nuncaeslupus/comparador-luz-gas/compare/v0.2.3...v0.2.4
