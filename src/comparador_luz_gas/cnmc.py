@@ -125,6 +125,8 @@ _CAMPOS_A_CERO = (
 _NUEVO_CLIENTE = re.compile(
     r"\bnuev[oa]s?\s+(client|contrata|alta)|\b(clientes?|contrataci\w+|altas?)\s+nuev", re.I
 )
+# Lo negado no cuenta: «no válida para actuales clientes» confirma la restricción.
+_NEGADO = re.compile(r"\bno\b[^.;,]*", re.I)
 _YA_CLIENTES = re.compile(r"\b(actual(es)?|existentes?)\b", re.I)
 
 
@@ -315,19 +317,22 @@ def _importe(o: dict[str, Any], clave: str) -> float:
 
 
 def _regulada(o: dict[str, Any]) -> str | None:
-    if o.get("tipoElectricidad") == "PVPC":
+    luz, gas = o.get("tipoElectricidad"), o.get("tipoGas")
+    if luz == "PVPC":
         return "PVPC"
-    if "TUR" in str(o.get("tipoGas") or ""):
+    if "TUR" in str(gas or ""):
         return "TUR"
+    if luz or gas:  # la CNMC dice de qué tipo es, y no es regulada
+        return None
     quien = str(o["comercializadora"]).lower()
     if "de referencia" in quien or "último recurso" in quien:
-        return "TUR" if o.get("tipoGas") else "PVPC"
+        return "TUR" if "último recurso" in quien else "PVPC"
     return None
 
 
 def _oferta(o: Any) -> Oferta:
     try:
-        validez = o.get("validez") or ""
+        validez = _NEGADO.sub("", o.get("validez") or "")
         return Oferta(
             comercializadora=str(o["comercializadora"]),
             oferta=str(o["oferta"]),

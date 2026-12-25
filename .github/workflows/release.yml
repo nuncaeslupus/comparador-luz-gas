@@ -150,6 +150,29 @@ jobs:
         with:
           name: dist
           path: dist/
+      # Con `skip-existing`, un reintento desde otro commit no sube nada: sin esto se
+      # etiquetaría código distinto del que sirve PyPI. Si salta, sube la versión.
+      - name: Check that PyPI serves these exact files
+        env:
+          VER: ${{ needs.guard.outputs.version }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, sys, time, urllib.request
+          url = f"https://pypi.org/pypi/comparador-luz-gas/{os.environ['VER']}/json"
+          dist = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in pathlib.Path("dist").iterdir()}
+          pypi = {}
+          for _ in range(10):  # PyPI tarda un poco en mostrar lo recién subido
+              try:
+                  with urllib.request.urlopen(url, timeout=30) as r:
+                      pypi = {f["filename"]: f["digests"]["sha256"] for f in json.load(r)["urls"]}
+              except OSError as e:
+                  print(e)
+              if dist.keys() <= pypi.keys():
+                  break
+              time.sleep(15)
+          if any(pypi.get(n) != h for n, h in dist.items()):
+              sys.exit(f"PyPI no sirve estos ficheros.\ndist: {dist}\npypi: {pypi}")
+          PY
       - name: Create the tag and the release
         env:
           GH_TOKEN: ${{ github.token }}

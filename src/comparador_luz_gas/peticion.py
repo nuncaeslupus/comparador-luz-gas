@@ -39,6 +39,12 @@ def peticion_desde(a: dict[str, Any], facturas: Sequence[Factura] = ()) -> Petic
     suministro: Suministro = a.get("suministro") or "luz"
     con_luz, con_gas = suministro in ("luz", "ambas"), suministro in ("gas", "ambas")
     mensual = bool(a.get("mensual"))
+    if len(facturas) > 1:
+        # También con un consumo explícito: el código postal y la potencia salen de aquí.
+        try:
+            anual = anualizar(facturas)
+        except ValueError as e:
+            raise ArgumentoInvalido(str(e)) from e
 
     cp = a.get("cp") or (ultima.codigo_postal if ultima else None)
     if not cp:
@@ -58,11 +64,8 @@ def peticion_desde(a: dict[str, Any], facturas: Sequence[Factura] = ()) -> Petic
         # Sin consumo explícito el total es su suma; con él, `Consulta` exige que cuadren.
         consumo = sum(franjas) if consumo is None else consumo
     elif consumo is None and len(facturas) > 1:
-        try:
-            consumo, franjas = anualizar(facturas)
-            avisos += avisos_anualizar(facturas)
-        except ValueError as e:
-            raise ArgumentoInvalido(str(e)) from e
+        consumo, franjas = anual
+        avisos += avisos_anualizar(facturas)
     elif consumo is None and ultima:
         # Reparto real de la factura; si han forzado otro consumo, ya no cuadra.
         consumo, franjas = ultima.consumo_anual_total, ultima.consumo_anual

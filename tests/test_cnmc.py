@@ -275,6 +275,8 @@ def test_un_segundo_anio_nulo_es_sin_dato() -> None:
         ("Solo clientes nuevos", True),
         ("Válida para nuevas contrataciones", True),
         ("Clientes nuevos y actuales", False),
+        ("Solo para nuevos clientes. No válida para actuales clientes", True),
+        ("Solo nuevos clientes, no aplicable a clientes existentes", True),
         (None, False),
     ],
 )
@@ -289,6 +291,13 @@ def test_se_reconoce_la_tarifa_regulada() -> None:
     dual = parsear(CONJUNTAS, Consulta(codigo_postal="28001", suministro="ambas"))
     assert dual.alternativa_por_separado is not None
     assert dual.alternativa_por_separado["gas"]["regulada"] == "TUR"
+
+
+def test_una_oferta_fija_de_la_comercializadora_de_referencia_no_es_regulada() -> None:
+    nombre = {"comercializadora": "X Comercializadora de Referencia"}
+    c = Consulta(codigo_postal="28001")
+    assert parsear(_respuesta(tipoElectricidad="TE", **nombre), c).ofertas[0].regulada is None
+    assert parsear(_respuesta(tipoElectricidad=None, **nombre), c).ofertas[0].regulada == "PVPC"
 
 
 def test_sin_una_de_las_dos_sueltas_no_hay_alternativa() -> None:

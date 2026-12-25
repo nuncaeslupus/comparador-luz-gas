@@ -63,6 +63,7 @@ def _error(capsys: pytest.CaptureFixture[str]) -> dict[str, Any]:
         (["--cp", "28001", "--consumo", "3000", "--mensual"], 2, "ArgumentoInvalido"),
         (["--solo-datos"], 2, "ArgumentoInvalido"),
         (["--qr", QR, "--qr", QR], 2, "ArgumentoInvalido"),
+        (["--qr", QR, "--qr", QR, "--consumo", "3000"], 2, "ArgumentoInvalido"),
         (["--qr", QR, "--mensual", "--suministro", "ambas", "--consumo-gas", "6000"], 2, None),
     ],
 )

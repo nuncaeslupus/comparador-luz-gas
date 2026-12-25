@@ -396,7 +396,7 @@ def leer_qr(ruta: Path | str) -> str:
     pasa de `MAX_BYTES` / `MAX_PIXELES`. De un PDF se miran `MAX_PAGINAS` páginas.
     """
     # En absoluto, para que un nombre que empiece por «-» no parezca una opción.
-    ruta = Path(ruta).resolve()
+    ruta = Path(ruta).absolute()
     if not ruta.is_file():
         raise FileNotFoundError(f"No existe el fichero {ruta}")
     if ruta.stat().st_size > MAX_BYTES:

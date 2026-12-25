@@ -124,6 +124,12 @@ def test_un_nombre_con_guion_no_es_una_opcion(tmp_path: Path, monkeypatch: Any) 
     assert leer_qr("-r.pdf") == QR
 
 
+def test_un_enlace_simbolico_conserva_su_extension(tmp_path: Path) -> None:
+    _pdf(tmp_path / "blob", _pagina(QR))
+    (tmp_path / "factura.pdf").symlink_to(tmp_path / "blob")
+    assert leer_qr(tmp_path / "factura.pdf") == QR
+
+
 def test_limites(tmp_path: Path, monkeypatch: Any) -> None:
     blanca = _pagina()
     pdf = _pdf(tmp_path / "a.pdf", blanca, blanca, _pagina(QR))
