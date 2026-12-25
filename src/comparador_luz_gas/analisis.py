@@ -215,7 +215,7 @@ def interpretar(r: Resultado, anios: int = 3) -> dict[str, Any]:
             f"{'más car' if dif > 0 else 'más barat'}{o} al año que la mejor fija "
             f"({regulada.importe_primer_anio:.2f} € frente a "
             f"{quedarse.importe_segundo_anio:.2f} €), pero su precio cambia: ese número es una "
-            f"estimación con precios pasados o de hoy, no lo que costará el siguiente."
+            f"estimación con precios pasados, de hoy o previstos, no un precio garantizado."
         )
     con_perm = [o for o in r.ofertas if o.permanencia]
     if con_perm:

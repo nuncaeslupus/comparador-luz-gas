@@ -139,6 +139,8 @@ class Factura:
         }
         if mensual:
             campos |= self.periodo
+        if "potencia" in extra:  # vale para las dos franjas, salvo que también den la del valle
+            del campos["potencia_valle"]
         return Consulta(**(campos | extra))
 
 
@@ -217,11 +219,16 @@ def _f(params: dict[str, list[str]], clave: str) -> float:
 
     La web de la CNMC acepta también una forma con unidades: `pP1=4.6kW&caP1=740kWh`.
     """
-    texto = re.sub(r"\s*(kWh?|€)$", "", params.get(clave, [""])[0].strip(), flags=re.I)
+    texto = params.get(clave, [""])[0].strip()
     if not texto:
         return 0.0
+    numero = texto
+    for unidad in ("kwh", "kw", "€"):
+        if texto.lower().endswith(unidad):
+            numero = texto[: -len(unidad)]
+            break
     try:
-        n = float(texto.replace(",", "."))
+        n = float(numero.replace(",", "."))
     except ValueError:
         n = math.nan
     if math.isfinite(n):

@@ -282,10 +282,10 @@ class Oferta:
     """La oferta no la puede contratar quien ya es cliente de esa comercializadora."""
     regulada: str | None = None
     """"PVPC" o "TUR" si es la tarifa regulada: su precio cambia con el mercado."""
-    revision: str | None = None
-    """Cada cuánto puede cambiar el precio: "anual", "trimestral"..."""
     detalle_servicios: str | None = None
     """Qué servicio adicional incluye, si lo dice la CNMC."""
+    revision: str | None = None
+    """Cada cuánto puede cambiar el precio: "anual", "trimestral"..."""
 
 
 _IMPORTES = {
@@ -462,15 +462,19 @@ def _params(c: Consulta) -> dict[str, str]:
 
 
 def _descargar(req: urllib.request.Request, timeout: float) -> bytes:
-    """El servidor corta de vez en cuando la conexión nada más abrirla: se reintenta."""
+    """El servidor corta de vez en cuando la conexión nada más abrirla: se reintenta.
+
+    `timeout` es el límite para todos los intentos juntos.
+    """
+    limite = time.monotonic() + timeout
     for intento in (1, 2, 3):
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:  # noqa: S310  # URL https:// fija
+            with urllib.request.urlopen(req, timeout=limite - time.monotonic()) as r:  # noqa: S310  # URL https:// fija
                 cuerpo: bytes = r.read()
                 return cuerpo
         except OSError as e:
             cortada = isinstance(getattr(e, "reason", e), ConnectionResetError)
-            if intento == 3 or not cortada:
+            if intento == 3 or not cortada or limite - time.monotonic() <= 3:
                 raise
             time.sleep(2)
     raise AssertionError("inalcanzable")

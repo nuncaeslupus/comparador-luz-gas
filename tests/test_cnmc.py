@@ -393,6 +393,23 @@ def test_una_conexion_cortada_se_reintenta(monkeypatch: pytest.MonkeyPatch) -> N
     assert len(peticiones) == 3
 
 
+def test_los_reintentos_no_pasan_del_limite_de_tiempo(monkeypatch: pytest.MonkeyPatch) -> None:
+    reloj = [0.0]
+    limites = []
+
+    def urlopen(req: Any, timeout: float) -> Any:
+        limites.append(timeout)
+        reloj[0] += 5
+        raise urllib.error.URLError(ConnectionResetError("cortada"))
+
+    monkeypatch.setattr("time.monotonic", lambda: reloj[0])
+    monkeypatch.setattr("time.sleep", lambda s: reloj.__setitem__(0, reloj[0] + s))
+    monkeypatch.setattr("urllib.request.urlopen", urlopen)
+    with pytest.raises(ErrorCNMC, match="cortada"):
+        comparar(Consulta(codigo_postal="28001"), timeout=12)
+    assert limites == [12, 5]
+
+
 def test_html_en_vez_de_json_y_user_agent_con_la_version(monkeypatch: pytest.MonkeyPatch) -> None:
     peticiones = _con_red(monkeypatch, b"<html>mantenimiento</html>")
     with pytest.raises(RespuestaInesperada, match="mantenimiento"):

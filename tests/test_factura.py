@@ -144,6 +144,11 @@ def test_la_consulta_lleva_las_dos_potencias() -> None:
     assert c.potencias == (3.3, 4.6)
     # Si solo viene una, vale para las dos franjas.
     assert desde_qr(QR.replace("&pP2=4.6", "")).consulta().potencias == (4.6, 4.6)
+    # La que se da a mano sustituye a las dos, salvo que también se dé la del valle.
+    f = desde_qr(QR.replace("pP1=4.6", "pP1=3.3"))
+    assert f.consulta(potencia=5).potencias == (5, 5)
+    assert f.consulta(potencia=5, potencia_valle=6).potencias == (5, 6)
+    assert f.consulta(potencia_valle=6).potencias == (3.3, 6)
 
 
 def test_los_numeros_del_qr_admiten_unidades() -> None:
@@ -154,7 +159,7 @@ def test_los_numeros_del_qr_admiten_unidades() -> None:
 
 def test_los_numeros_del_qr_admiten_coma_y_no_admiten_basura() -> None:
     assert desde_qr(QR.replace("pP1=4.6", "pP1=4,6")).potencia_p1 == 4.6
-    for malo in ("nan", "inf", "1e999", "mucho"):
+    for malo in ("nan", "inf", "1e999", "mucho", "kWh"):
         with pytest.raises(SinQR, match="caP1"):
             desde_qr(QR.replace("caP1=740", f"caP1={malo}"))
     # Los que solo informan no impiden usar el resto.

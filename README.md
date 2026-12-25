@@ -158,7 +158,8 @@ herramientas `leer_factura_*`.
 
 ## Cómo funciona
 
-- **Una petición a la API oficial** de la CNMC (3-8 s, límite 90 s). No hay precios
+- **Una petición a la API oficial** de la CNMC (3-8 s, límite 90 s
+  con reintentos incluidos si se corta la conexión). No hay precios
   propios ni caché: solo cuentas sobre lo que responde la CNMC.
 - **Lee el QR de la factura.** Desde la Resolución de la CNMC de 24/06/2021
   ([BOE-A-2022-16989](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-16989)) toda
