@@ -1,4 +1,4 @@
-config-acknowledged = "5.69.2"
+config-acknowledged = "5.73.0"
 # claude-arsenal host configuration — yours; upstream never rewrites this file.
 
 # How far must a task PR get before an agent may merge it?
@@ -61,6 +61,8 @@ attribution = true
 bot-triggers = ["coderabbitai[bot]=@coderabbitai review"]
 review-bots = ["coderabbitai[bot]"]
 setup-interview = "2026-11-22"
+
+merge-gate = true
 
 [models]
 orchestrator = ""
