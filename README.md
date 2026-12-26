@@ -2,6 +2,12 @@
 
 <!-- mcp-name: io.github.nuncaeslupus/comparador-luz-gas -->
 
+**El comparador oficial de luz y gas de la CNMC, dentro de tu IA.**
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/nuncaeslupus/comparador-luz-gas/main/docs/hero.png" width="100%" alt="comparador-luz-gas: le das tu factura a tu IA, ve las ofertas de hoy de la CNMC ordenadas por precio y te explica cada una: cuál sale mejor a 3 años, cuál tiene permanencia y qué compañías grandes faltan">
+</p>
+
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/nuncaeslupus/comparador-luz-gas/badge)](https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/comparador-luz-gas)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18052/badge)](https://www.bestpractices.dev/projects/18052)
 [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/nuncaeslupus/comparador-luz-gas)
@@ -14,13 +20,7 @@
 [![Built with claude-arsenal](https://img.shields.io/badge/built%20with-claude--arsenal-d97756)](https://github.com/nuncaeslupus/claude-arsenal)
 <!-- /claude-arsenal:attribution -->
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/nuncaeslupus/comparador-luz-gas/main/docs/hero.png" width="100%" alt="comparador-luz-gas: le das tu factura a tu IA, ve las ofertas de hoy de la CNMC ordenadas por precio y te explica cada una: cuál sale mejor a 3 años, cuál tiene permanencia y qué compañías grandes faltan">
-</p>
-
 <p align="center"><img src="https://raw.githubusercontent.com/nuncaeslupus/comparador-luz-gas/demo/demo.gif" alt="Vídeo: el comparador oficial de la CNMC dentro de tu IA; le das la factura en PDF, lee su QR, consulta las ofertas de hoy, las ordena por precio y explica cada una: cuál sale más barata a 3 años, cuál varía de precio y cuáles tienen permanencia" width="820"></p>
-
-**El comparador oficial de luz y gas de la CNMC, dentro de tu IA.**
 
 Dale tu factura a tu asistente y pregúntale qué tarifa te conviene. Consulta las ofertas
 de hoy en el [comparador de la CNMC](https://comparador.cnmc.gob.es/), la única comparativa
